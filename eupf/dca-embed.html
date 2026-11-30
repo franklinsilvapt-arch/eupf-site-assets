@@ -1,0 +1,89 @@
+<div class="lfk" id="dca" data-lfk-locale="en-EU">
+  <div class="lfk-calc">
+    <div class="lfk-calc-form"><div class="lfk-calc-inner">
+      <div class="lfk-calc-title" data-t="title">Monthly investing simulator</div>
+      <form class="lfk-stack" id="dca-form" onsubmit="return false">
+        <div class="lfk-field">
+          <label class="lfk-label" for="dca-asset" data-t="asset">What you invest in
+            <span class="lfk-help-wrap"><span class="lfk-help" tabindex="0" aria-label="Help"></span><span class="lfk-help-box" data-t="assetHelp">Indexes include reinvested dividends (S&amp;P 500 total return, MSCI World and MSCI ACWI net return). The Nasdaq-100 uses the Invesco QQQ ETF after its costs. Gold uses the COMEX gold futures price. Gold and Bitcoin pay no dividends.</span></span>
+          </label>
+          <select class="lfk-input" id="dca-asset" name="asset">
+            <option value="sp500">S&amp;P 500</option>
+            <option value="msciworld">MSCI World</option>
+            <option value="msciacwi" data-t="acwi">MSCI ACWI (world incl. emerging markets)</option>
+            <option value="qqq">Nasdaq-100</option>
+            <option value="gold" data-t="gold">Gold</option>
+            <option value="bitcoin">Bitcoin</option>
+          </select>
+          <p class="lfk-hint" id="dca-range"></p>
+        </div>
+        <div class="lfk-field">
+          <span class="lfk-label" data-t="currency">Currency</span>
+          <div class="lfk-radios">
+            <label class="lfk-radio"><input type="radio" name="dca-ccy" value="EUR" checked> <span>Euro (€)</span></label>
+            <label class="lfk-radio"><input type="radio" name="dca-ccy" value="USD"> <span data-t="usd">US dollar ($)</span></label>
+          </div>
+        </div>
+        <div class="lfk-field">
+          <label class="lfk-label" for="dca-monthly" data-t="monthly">Monthly amount
+            <span class="lfk-help-wrap"><span class="lfk-help" tabindex="0" aria-label="Help"></span><span class="lfk-help-box" data-t="monthlyHelp">The amount you invest at the end of every month.</span></span>
+          </label>
+          <div class="lfk-input-wrap"><input class="lfk-input lfk-num" id="dca-monthly" name="monthly" inputmode="numeric" value="200"><span class="lfk-unit" data-dca-unit>€</span></div>
+        </div>
+        <div class="lfk-field">
+          <label class="lfk-label" for="dca-initial" data-t="initial">Starting amount (optional)
+            <span class="lfk-help-wrap"><span class="lfk-help" tabindex="0" aria-label="Help"></span><span class="lfk-help-box" data-t="initialHelp">A one-off amount invested in the first month, on top of the monthly amount. Leave 0 if you only invest monthly.</span></span>
+          </label>
+          <div class="lfk-input-wrap"><input class="lfk-input lfk-num" id="dca-initial" name="initial" inputmode="numeric" value="0"><span class="lfk-unit" data-dca-unit>€</span></div>
+        </div>
+        <div class="lfk-grid is-2">
+          <div class="lfk-field">
+            <label class="lfk-label" for="dca-start-m" data-t="sm">Start month</label>
+            <select class="lfk-input" id="dca-start-m" name="sm"></select>
+          </div>
+          <div class="lfk-field">
+            <label class="lfk-label" for="dca-start-y" data-t="sy">Start year</label>
+            <select class="lfk-input" id="dca-start-y" name="sy"></select>
+          </div>
+        </div>
+        <div class="lfk-grid is-2">
+          <div class="lfk-field">
+            <label class="lfk-label" for="dca-end-m" data-t="em">End month</label>
+            <select class="lfk-input" id="dca-end-m" name="em"></select>
+          </div>
+          <div class="lfk-field">
+            <label class="lfk-label" for="dca-end-y" data-t="ey">End year</label>
+            <select class="lfk-input" id="dca-end-y" name="ey"></select>
+          </div>
+        </div>
+        <div class="lfk-alert is-err" id="dca-error" hidden></div>
+        <div style="padding-top:.5rem"><button type="button" class="lfk-btn is-block" id="dca-calc" data-t="calc">Calculate</button></div>
+      </form>
+    </div></div>
+
+    <div class="lfk-calc-results">
+      <div class="lfk-empty" id="dca-empty"><p data-t="empty">Choose what to invest in, the amount and the dates, then click <b>Calculate</b> to see the results.</p></div>
+    </div>
+    <div class="lfk-calc-results" id="dca-results" hidden>
+      <div class="lfk-card">
+        <div class="lfk-card-head"><h2 class="lfk-h-sm" data-t="results">Results</h2></div>
+        <div class="lfk-kv is-total"><span data-t="final">Final value</span><span id="r-value"></span></div>
+        <div class="lfk-kv"><span data-t="invested">Total invested</span><span id="r-invested"></span></div>
+        <div class="lfk-kv"><span data-t="gain">Gain</span><span id="r-gain"></span></div>
+        <div class="lfk-kv"><span data-t="irr">Annual return on your money</span><span id="r-irr"></span></div>
+        <div class="lfk-kv"><span data-t="lump">Same total invested all at once</span><span id="r-lump"></span></div>
+        <p class="lfk-summary" style="margin-top:1.5rem" id="r-text"></p>
+      </div>
+      <div class="lfk-card" id="dca-evolution">
+        <h3 class="lfk-h-sm" style="margin-bottom:1.5rem" data-t="evolution">Evolution</h3>
+        <div class="lfk-chart-head">
+          <div class="lfk-toggle" role="tablist"><button type="button" class="lfk-tab is-active" data-lfk-tab="g" data-t="chart">Chart</button><button type="button" class="lfk-tab" data-lfk-tab="t" data-t="table">Table</button></div>
+          <div class="lfk-menu" data-chart="#dca-chart" data-table="#dca-table" data-form="#dca-form" data-file="dca-calculator" data-text-chart="Download chart" data-text-table="Download table" data-text-share="Share results" data-text-copied="Link copied" data-text-menu="Options"></div>
+        </div>
+        <div data-lfk-view="g"><div class="lfk-chart"><canvas id="dca-chart"></canvas></div></div>
+        <div data-lfk-view="t" hidden><div id="dca-table"></div></div>
+        <p class="lfk-table-note"><span id="dca-updated"></span> <span data-t="note">Past returns do not guarantee future results. The simulation ignores fees, spreads and taxes.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
