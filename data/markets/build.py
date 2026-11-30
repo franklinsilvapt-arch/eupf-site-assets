@@ -94,8 +94,10 @@ def ecb_rate(ccy):
 
 
 def ecb_hicp(area):
-    # Monthly HICP index, all items, not seasonally adjusted (index level, 2015 = 100)
-    url = "https://data-api.ecb.europa.eu/service/data/ICP/M." + area + ".N.000000.4.INX?format=csvdata"
+    # Monthly HICP index, all items, not seasonally adjusted, from Eurostat via the ECB. Since February 2026
+    # the ECB publishes it in the new HICP dataset (2025 = 100); the old ICP dataset stopped in December 2025.
+    # Only ratios between months are used, so the base year does not matter.
+    url = "https://data-api.ecb.europa.eu/service/data/HICP/M." + area + ".N.000000.4D0.INX?format=csvdata"
     txt = get(url).splitlines()
     head = txt[0].split(",")
     i_t, i_v = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
@@ -128,8 +130,8 @@ SERIES = {
     "bitcoin":   ("Bitcoin", "BTC-USD, via Yahoo Finance", lambda: yahoo("BTC-USD")),
     "eurusd":    ("EUR/USD", "ECB euro foreign exchange reference rate (USD per EUR)", ecb_eurusd),
     "eurpln":    ("EUR/PLN", "ECB euro foreign exchange reference rate (PLN per EUR)", lambda: ecb_rate("PLN")),
-    "cpi_eur":   ("Euro area HICP", "ECB, HICP all items, euro area (changing composition), index 2015=100", lambda: ecb_hicp("U2")),
-    "cpi_pln":   ("Poland HICP", "ECB, HICP all items, Poland, index 2015=100", lambda: ecb_hicp("PL")),
+    "cpi_eur":   ("Euro area HICP", "Eurostat HICP all items, euro area (changing composition), via ECB (HICP.M.U2.N.000000.4D0.INX)", lambda: ecb_hicp("U2")),
+    "cpi_pln":   ("Poland HICP", "Eurostat HICP all items, Poland, via ECB (HICP.M.PL.N.000000.4D0.INX)", lambda: ecb_hicp("PL")),
     "cpi_usd":   ("US CPI-U", "BLS CPI-U all items, not seasonally adjusted (FRED CPIAUCNS)", us_cpi),
 }
 
