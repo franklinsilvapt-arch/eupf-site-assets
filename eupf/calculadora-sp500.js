@@ -58,7 +58,7 @@ document.getElementById("calcular").addEventListener("click", function (e) {
 
   const formatCurrency = (value) => {
     return (
-      "$" +
+      (window.__eupfCcy || "$") +
       value
         .toFixed(2)
         .replace(".", ",")
