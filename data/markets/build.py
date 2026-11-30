@@ -35,12 +35,18 @@ def ym(d):
     return f"{d.year:04d}-{d.month:02d}"
 
 
-def yahoo(symbol):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&period1=0&period2=9999999999"
-    j = json.loads(get(url))
+def yahoo(symbol, adjusted=False):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&period1=0&period2=9999999999&events=div,split"
+    raw = get(url)
+    j = json.loads(raw)
+    if not j["chart"]["result"]:
+        raise ValueError("empty: " + raw[:200])
     res = j["chart"]["result"][0]
-    ts = res["timestamp"]
-    q = res["indicators"]["quote"][0]["close"]
+    ts = res.get("timestamp") or []
+    if not ts:
+        raise ValueError("no timestamps: " + raw[:200])
+    # adjclose = close with dividends reinvested (total return of the ETF)
+    q = res["indicators"]["adjclose"][0]["adjclose"] if adjusted else res["indicators"]["quote"][0]["close"]
     out = {}
     for t, c in zip(ts, q):
         if c is None:
@@ -55,8 +61,12 @@ def msci(code):
     url = ("https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph"
            f"?currency_symbol=USD&index_variant=NETR&start_date=19691231&end_date={end}"
            f"&data_frequency=END_OF_MONTH&index_codes={code}")
-    j = json.loads(get(url))
-    levels = j["indexes"]["INDEX_LEVELS"]
+    raw = get(url)
+    try:
+        j = json.loads(raw)
+        levels = j["indexes"]["INDEX_LEVELS"]
+    except Exception:
+        raise ValueError("unexpected MSCI response: " + raw[:300])
     out = {}
     for row in levels:
         d = str(row["calc_date"])
@@ -81,6 +91,9 @@ def ecb_eurusd():
 SERIES = {
     "sp500":     ("S&P 500 (total return)", "S&P Dow Jones Indices, via Yahoo Finance ^SP500TR", lambda: yahoo("^SP500TR")),
     "nasdaq100": ("Nasdaq-100 (total return)", "Nasdaq, via Yahoo Finance ^XNDX", lambda: yahoo("^XNDX")),
+    "qqq":       ("Nasdaq-100 via Invesco QQQ (dividends reinvested)", "Invesco QQQ adjusted close, via Yahoo Finance", lambda: yahoo("QQQ", adjusted=True)),
+    "urth":      ("MSCI World via iShares URTH (dividends reinvested)", "iShares MSCI World ETF adjusted close, via Yahoo Finance", lambda: yahoo("URTH", adjusted=True)),
+    "acwi":      ("MSCI ACWI via iShares ACWI (dividends reinvested)", "iShares MSCI ACWI ETF adjusted close, via Yahoo Finance", lambda: yahoo("ACWI", adjusted=True)),
     "msciworld": ("MSCI World (net return)", "MSCI end-of-month index levels, USD, net", lambda: msci("990100")),
     "msciacwi":  ("MSCI ACWI (net return)", "MSCI end-of-month index levels, USD, net", lambda: msci("892400")),
     "gold":      ("Gold", "COMEX gold front-month future (GC=F), via Yahoo Finance", lambda: yahoo("GC=F")),
