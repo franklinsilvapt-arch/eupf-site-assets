@@ -74,6 +74,76 @@
     return (d >= 2 && d <= 4 && (h < 12 || h > 14)) ? "comiesięczne zakupy" : "comiesięcznych zakupów";
   }
 
+
+  // Texts of the embed (data-t keys) and the guide's example table, in Dutch and Polish. The embed is the
+  // same HTML in every locale (Webflow cannot translate embeds), so it is translated here. This runs as
+  // soon as the script loads (footer), before the kit builds its dropdowns and menus on DOMContentLoaded.
+  var DOM = {
+    nl: {
+      locale: "nl-NL", help: "Uitleg",
+      title: "Simulator maandelijks beleggen", asset: "Waarin je belegt",
+      assetHelp: "Indexen met herbelegde dividenden (S&P 500 total return, MSCI World en MSCI ACWI net return). De Nasdaq-100 volgt de Invesco QQQ ETF, na de kosten van die ETF. Goud volgt de prijs van COMEX-goudfutures. Goud en Bitcoin keren geen dividend uit.",
+      acwi: "MSCI ACWI (wereld incl. opkomende markten)", gold: "Goud", currency: "Valuta", usd: "Amerikaanse dollar ($)",
+      monthly: "Maandbedrag", monthlyHelp: "Het bedrag dat je aan het eind van elke maand belegt.",
+      initial: "Startbedrag (optioneel)", initialHelp: "Een eenmalig bedrag in de eerste maand, bovenop het maandbedrag. Laat 0 staan als je alleen maandelijks belegt.",
+      sm: "Startmaand", sy: "Startjaar", em: "Eindmaand", ey: "Eindjaar", calc: "Berekenen",
+      empty: "Kies waarin je belegt, het bedrag en de datums en klik op <b>Berekenen</b> om de resultaten te zien.",
+      results: "Resultaten", final: "Eindwaarde", invested: "Totaal ingelegd", gain: "Winst", irr: "Jaarlijks rendement op je geld",
+      lump: "Zelfde totaal in één keer belegd", evolution: "Verloop", chart: "Grafiek", table: "Tabel",
+      note: "Rendementen uit het verleden bieden geen garantie voor de toekomst. De simulatie houdt geen rekening met kosten, spreads en belastingen.",
+      menu: { textChart: "Grafiek downloaden", textTable: "Tabel downloaden", textShare: "Resultaten delen", textCopied: "Link gekopieerd", textMenu: "Opties" },
+      exHead: ["Belegging", "10 jaar", "20 jaar"]
+    },
+    pl: {
+      locale: "pl-PL", help: "Pomoc",
+      title: "Symulator regularnego inwestowania", asset: "W co inwestujesz",
+      assetHelp: "Indeksy z reinwestowanymi dywidendami (S&P 500 total return, MSCI World i MSCI ACWI net return). Nasdaq-100 liczymy na podstawie ETF Invesco QQQ, po kosztach funduszu. Złoto według ceny kontraktów terminowych COMEX. Złoto i Bitcoin nie wypłacają dywidend.",
+      acwi: "MSCI ACWI (świat z rynkami wschodzącymi)", gold: "Złoto", currency: "Waluta", usd: "Dolar amerykański (USD)",
+      monthly: "Kwota miesięczna", monthlyHelp: "Kwota, którą inwestujesz na koniec każdego miesiąca.",
+      initial: "Kwota początkowa (opcjonalnie)", initialHelp: "Jednorazowa kwota zainwestowana w pierwszym miesiącu, oprócz kwoty miesięcznej. Zostaw 0, jeśli inwestujesz tylko co miesiąc.",
+      sm: "Miesiąc początkowy", sy: "Rok początkowy", em: "Miesiąc końcowy", ey: "Rok końcowy", calc: "Oblicz",
+      empty: "Wybierz, w co inwestujesz, kwotę i daty, a następnie kliknij <b>Oblicz</b>, aby zobaczyć wyniki.",
+      results: "Wyniki", final: "Wartość końcowa", invested: "Łącznie wpłacono", gain: "Zysk", irr: "Roczna stopa zwrotu",
+      lump: "Ta sama kwota jednorazowo", evolution: "Przebieg", chart: "Wykres", table: "Tabela",
+      note: "Wyniki z przeszłości nie gwarantują przyszłych wyników. Symulacja nie uwzględnia opłat, spreadów ani podatków.",
+      menu: { textChart: "Pobierz wykres", textTable: "Pobierz tabelę", textShare: "Udostępnij wyniki", textCopied: "Link skopiowany", textMenu: "Opcje", file: "kalkulator-dca" },
+      exHead: ["Aktywo", "10 lat", "20 lat"]
+    }
+  };
+  function pageLang() { return (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); }
+  function translateDom() {
+    var D = DOM[pageLang()], root = document.getElementById("dca");
+    if (!D) return;
+    if (root) {
+      root.setAttribute("data-lfk-locale", D.locale);
+      root.querySelectorAll("[data-t]").forEach(function (el) {
+        var v = D[el.getAttribute("data-t")]; if (v == null) return;
+        if (el.getAttribute("data-t") === "empty") { el.innerHTML = v; return; }
+        // Labels keep their help icon: only the first text node changes
+        var t = el.firstChild;
+        if (el.children.length && t && t.nodeType === 3) t.nodeValue = v + " ";
+        else el.textContent = v;
+      });
+      root.querySelectorAll(".lfk-help").forEach(function (h) { h.setAttribute("aria-label", D.help); });
+      var m = root.querySelector(".lfk-menu");
+      if (m) Object.keys(D.menu).forEach(function (k) { m.dataset[k] = D.menu[k]; });
+    }
+    // Example table of the guide: headers, "Gold" and the number format
+    var ex = document.querySelector("#dca-example-table table");
+    if (ex) {
+      ex.querySelectorAll("thead th").forEach(function (th, i) { if (D.exHead[i]) th.textContent = D.exHead[i]; });
+      ex.querySelectorAll("tbody td").forEach(function (td) {
+        var t = td.textContent.trim();
+        if (t === "Gold") { td.textContent = D.gold; return; }
+        var m2 = t.match(/^€([\d,]+)$/); if (!m2) return;
+        var n = m2[1].replace(/,/g, "");
+        var g = n.replace(/\B(?=(\d{3})+(?!\d))/g, pageLang() === "pl" ? " " : ".");
+        td.textContent = pageLang() === "pl" ? g + " €" : "€" + g;
+      });
+    }
+  }
+  translateDom();
+
   function start() {
     var M = window.__eupfMarkets && window.__eupfMarkets.series;
     var E = window.EUPFDCA, root = document.getElementById("dca");
