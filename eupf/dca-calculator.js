@@ -114,6 +114,10 @@
       shown = true;
     }
 
+    // Native ad block of the page (#dca-pub): shown under the results card, only after Calculate
+    var pub = document.getElementById("dca-pub");
+    if (pub) $("dca-results").insertBefore(pub, $("dca-evolution"));
+
     LFK.calc($("dca-calc"), { results: "#dca-results", empty: "#dca-empty", run: draw });
     LFK.views($("dca-evolution"));
     if (LFK.restore && LFK.restore("#dca-form")) { refreshDates(false); syncUnits(); $("dca-calc").click(); }
