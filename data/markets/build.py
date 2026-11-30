@@ -10,6 +10,7 @@ Every series is a month-end value. Sources (all public, no key):
   Gold                           Yahoo Finance GC=F (COMEX front-month future, USD/oz)
   Bitcoin                        Yahoo Finance BTC-USD
   EUR/USD, EUR/PLN               ECB euro foreign exchange reference rates (USD and PLN per EUR)
+  Inflation (price indexes)      Euro area HICP and Poland HICP (ECB, ICP dataset), US CPI-U (BLS, via FRED CPIAUCNS)
 A series that fails to download keeps its previous values, and the failure is listed
 in "errors" so the page never breaks.
 """
@@ -92,6 +93,32 @@ def ecb_rate(ccy):
     return out
 
 
+def ecb_hicp(area):
+    # Monthly HICP index, all items, not seasonally adjusted (index level, 2015 = 100)
+    url = "https://data-api.ecb.europa.eu/service/data/ICP/M." + area + ".N.000000.4.INX?format=csvdata"
+    txt = get(url).splitlines()
+    head = txt[0].split(",")
+    i_t, i_v = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
+    out = {}
+    for line in txt[1:]:
+        p = line.split(",")
+        if len(p) <= max(i_t, i_v) or not p[i_v]:
+            continue
+        out[p[i_t][:7]] = round(float(p[i_v]), 3)
+    return out
+
+
+def us_cpi():
+    # US CPI-U, all items, not seasonally adjusted (BLS CUUR0000SA0), FRED copy CPIAUCNS
+    txt = get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS").splitlines()
+    out = {}
+    for line in txt[1:]:
+        p = line.split(",")
+        if len(p) == 2 and p[1] not in ("", "."):
+            out[p[0][:7]] = round(float(p[1]), 3)
+    return out
+
+
 SERIES = {
     "sp500":     ("S&P 500 (total return)", "S&P Dow Jones Indices, via Yahoo Finance ^SP500TR", lambda: yahoo("^SP500TR")),
     "qqq":       ("Nasdaq-100 via Invesco QQQ (dividends reinvested)", "Invesco QQQ adjusted close, via Yahoo Finance", lambda: yahoo("QQQ", adjusted=True)),
@@ -101,6 +128,9 @@ SERIES = {
     "bitcoin":   ("Bitcoin", "BTC-USD, via Yahoo Finance", lambda: yahoo("BTC-USD")),
     "eurusd":    ("EUR/USD", "ECB euro foreign exchange reference rate (USD per EUR)", ecb_eurusd),
     "eurpln":    ("EUR/PLN", "ECB euro foreign exchange reference rate (PLN per EUR)", lambda: ecb_rate("PLN")),
+    "cpi_eur":   ("Euro area HICP", "ECB, HICP all items, euro area (changing composition), index 2015=100", lambda: ecb_hicp("U2")),
+    "cpi_pln":   ("Poland HICP", "ECB, HICP all items, Poland, index 2015=100", lambda: ecb_hicp("PL")),
+    "cpi_usd":   ("US CPI-U", "BLS CPI-U all items, not seasonally adjusted (FRED CPIAUCNS)", us_cpi),
 }
 
 
