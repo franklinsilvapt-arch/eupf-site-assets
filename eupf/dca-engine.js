@@ -25,20 +25,28 @@
     var i = ymIndex(s.start, ym);
     if (i < 0 || i >= s.values.length) return null;
     var p = s.values[i];
-    if (ccy === "EUR") {
+    if (ccy === "EUR" || ccy === "PLN") {
       var fx = M.eurusd, j = ymIndex(fx.start, ym);
       if (j < 0 || j >= fx.values.length) return null;
       p = p / fx.values[j];
+    }
+    if (ccy === "PLN") {
+      // USD -> EUR -> PLN with the two ECB reference rates of the same month
+      var pl = M.eurpln, k = pl ? ymIndex(pl.start, ym) : -1;
+      if (k < 0 || k >= pl.values.length) return null;
+      p = p * pl.values[k];
     }
     return p;
   }
   // First and last month available for an asset in a currency
   function range(M, asset, ccy) {
     var s = M[asset], start = s.start, end = s.end;
-    if (ccy === "EUR") {
-      if (M.eurusd.start > start) start = M.eurusd.start;
-      if (M.eurusd.end < end) end = M.eurusd.end;
-    }
+    var fxs = ccy === "EUR" ? [M.eurusd] : ccy === "PLN" ? [M.eurusd, M.eurpln] : [];
+    fxs.forEach(function (fx) {
+      if (!fx) { end = ""; return; }
+      if (fx.start > start) start = fx.start;
+      if (fx.end < end) end = fx.end;
+    });
     return { start: start, end: end };
   }
   // Money-weighted annual return (IRR) of monthly cash flows; flows[0] at month 0 ... last = final value (positive)

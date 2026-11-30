@@ -114,6 +114,20 @@
   function translateDom() {
     var D = DOM[pageLang()], root = document.getElementById("dca");
     if (!D) return;
+    // Polish page: złoty first and selected (needs the ECB EUR/PLN series in the data)
+    var mk = window.__eupfMarkets && window.__eupfMarkets.series;
+    if (root && pageLang() === "pl" && mk && mk.eurpln) {
+      var radios = root.querySelector(".lfk-radios");
+      if (radios && !radios.querySelector('input[value="PLN"]')) {
+        var lab = document.createElement("label");
+        lab.className = "lfk-radio";
+        lab.innerHTML = '<input type="radio" name="dca-ccy" value="PLN"> <span>Złoty (zł)</span>';
+        radios.insertBefore(lab, radios.firstChild);
+        lab.querySelector("input").checked = true;
+        root.querySelectorAll("[data-dca-unit]").forEach(function (u) { u.textContent = "zł"; });
+        var mi = document.getElementById("dca-monthly"); if (mi) mi.value = "1000";
+      }
+    }
     if (root) {
       root.setAttribute("data-lfk-locale", D.locale);
       root.querySelectorAll("[data-t]").forEach(function (el) {
@@ -166,7 +180,7 @@
     // kit's Polish format defaults to zloty: pl writes "10 182,50 €" and "10 182,50 USD", en/nl "€10,182.50", "$10.182,50".
     function cur(v, d) {
       var o = { decimals: d, el: root };
-      if (lang === "pl") o.suffix = ccy() === "USD" ? " USD" : " €";
+      if (lang === "pl") o.suffix = ccy() === "USD" ? " USD" : ccy() === "PLN" ? " zł" : " €";
       else o.prefix = ccy() === "USD" ? "$" : "€";
       return LFK.fmt(v, o);
     }
@@ -206,7 +220,7 @@
     asset.addEventListener("change", function () { refreshDates(false); });
     root.addEventListener("change", function (e) { if (e.target.name === "dca-ccy") { refreshDates(false); syncUnits(); } });
     function syncUnits() {
-      root.querySelectorAll("[data-dca-unit]").forEach(function (u) { u.textContent = ccy() === "USD" ? (lang === "pl" ? "USD" : "$") : "€"; });
+      root.querySelectorAll("[data-dca-unit]").forEach(function (u) { u.textContent = ccy() === "USD" ? (lang === "pl" ? "USD" : "$") : ccy() === "PLN" ? "zł" : "€"; });
     }
     refreshDates(true);
     syncUnits();
