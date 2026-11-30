@@ -5,7 +5,7 @@ data/markets/markets.js (window.__eupfMarkets) and markets.json.
 
 Every series is a month-end value. Sources (all public, no key):
   S&P 500 total return (gross)   Yahoo Finance ^SP500TR   (index by S&P Dow Jones Indices)
-  Nasdaq-100 total return        Yahoo Finance ^XNDX      (index by Nasdaq)
+  Nasdaq-100                     Invesco QQQ adjusted close (dividends reinvested), Yahoo Finance
   MSCI World / ACWI net return   MSCI end-of-month levels (USD, NETR)
   Gold                           Yahoo Finance GC=F (COMEX front-month future, USD/oz)
   Bitcoin                        Yahoo Finance BTC-USD
@@ -90,10 +90,7 @@ def ecb_eurusd():
 
 SERIES = {
     "sp500":     ("S&P 500 (total return)", "S&P Dow Jones Indices, via Yahoo Finance ^SP500TR", lambda: yahoo("^SP500TR")),
-    "nasdaq100": ("Nasdaq-100 (total return)", "Nasdaq, via Yahoo Finance ^XNDX", lambda: yahoo("^XNDX")),
     "qqq":       ("Nasdaq-100 via Invesco QQQ (dividends reinvested)", "Invesco QQQ adjusted close, via Yahoo Finance", lambda: yahoo("QQQ", adjusted=True)),
-    "urth":      ("MSCI World via iShares URTH (dividends reinvested)", "iShares MSCI World ETF adjusted close, via Yahoo Finance", lambda: yahoo("URTH", adjusted=True)),
-    "acwi":      ("MSCI ACWI via iShares ACWI (dividends reinvested)", "iShares MSCI ACWI ETF adjusted close, via Yahoo Finance", lambda: yahoo("ACWI", adjusted=True)),
     "msciworld": ("MSCI World (net return)", "MSCI end-of-month index levels, USD, net", lambda: msci("990100")),
     "msciacwi":  ("MSCI ACWI (net return)", "MSCI end-of-month index levels, USD, net", lambda: msci("892400")),
     "gold":      ("Gold", "COMEX gold front-month future (GC=F), via Yahoo Finance", lambda: yahoo("GC=F")),
