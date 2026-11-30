@@ -83,12 +83,10 @@
       $("r-irr").textContent = r.irr == null ? "-" : pct(r.irr * 100);
       $("r-lump").textContent = money(r.lump);
       $("r-lump").parentElement.hidden = !(o.monthly > 0 && r.months > 1);
-      var yrs = Math.floor((r.months - 1) / 12), mo = (r.months - 1) % 12;
-      var span = (yrs ? yrs + (yrs === 1 ? " year" : " years") : "") + (yrs && mo ? " and " : "") + (mo ? mo + (mo === 1 ? " month" : " months") : "");
       var subject = (o.asset === "gold" || o.asset === "bitcoin") ? name : "the " + name;
       var what = o.monthly > 0
         ? "Investing <b>" + money(o.monthly) + "</b> a month in " + subject + (o.initial > 0 ? ", plus <b>" + money(o.initial) + "</b> at the start," : "") +
-          " from " + label(o.start) + " to " + label(o.end) + " (" + r.months + (r.months === 1 ? " purchase" : " purchases") + (span ? " over " + span : "") + ")"
+          " from " + label(o.start) + " to " + label(o.end) + " (" + r.months + (r.months === 1 ? " monthly purchase" : " monthly purchases") + ")"
         : "Investing <b>" + money(o.initial) + "</b> in " + subject + " in " + label(o.start) + " and holding it to " + label(o.end);
       $("r-text").innerHTML = what +
         " would have turned <b>" + money(r.invested) + "</b> into <b>" + money(r.value) + "</b>." +
