@@ -59,7 +59,7 @@ def yahoo(symbol, adjusted=False):
 def msci(code):
     end = dt.date.today().strftime("%Y%m%d")
     url = ("https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph"
-           f"?currency_symbol=USD&index_variant=NETR&start_date=19691231&end_date={end}"
+           f"?currency_symbol=USD&index_variant=NETR&start_date=19970101&end_date={end}"
            f"&data_frequency=END_OF_MONTH&index_codes={code}")
     raw = get(url)
     try:
