@@ -9,7 +9,7 @@ Every series is a month-end value. Sources (all public, no key):
   MSCI World / ACWI net return   MSCI end-of-month levels (USD, NETR)
   Gold                           Yahoo Finance GC=F (COMEX front-month future, USD/oz)
   Bitcoin                        Yahoo Finance BTC-USD
-  EUR/USD                        ECB euro foreign exchange reference rate (USD per EUR)
+  EUR/USD, EUR/PLN               ECB euro foreign exchange reference rates (USD and PLN per EUR)
 A series that fails to download keeps its previous values, and the failure is listed
 in "errors" so the page never breaks.
 """
@@ -75,7 +75,11 @@ def msci(code):
 
 
 def ecb_eurusd():
-    url = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata"
+    return ecb_rate("USD")
+
+
+def ecb_rate(ccy):
+    url = "https://data-api.ecb.europa.eu/service/data/EXR/D." + ccy + ".EUR.SP00.A?format=csvdata"
     txt = get(url).splitlines()
     head = txt[0].split(",")
     i_t, i_v = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
@@ -96,6 +100,7 @@ SERIES = {
     "gold":      ("Gold", "COMEX gold front-month future (GC=F), via Yahoo Finance", lambda: yahoo("GC=F")),
     "bitcoin":   ("Bitcoin", "BTC-USD, via Yahoo Finance", lambda: yahoo("BTC-USD")),
     "eurusd":    ("EUR/USD", "ECB euro foreign exchange reference rate (USD per EUR)", ecb_eurusd),
+    "eurpln":    ("EUR/PLN", "ECB euro foreign exchange reference rate (PLN per EUR)", lambda: ecb_rate("PLN")),
 }
 
 
