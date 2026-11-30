@@ -22,7 +22,8 @@
       turned: function (inv, val) { return " would have turned <b>" + inv + "</b> into <b>" + val + "</b>."; },
       irr: function (p) { return " That is an annual return of <b>" + p + "</b> on the money you put in."; },
       lump: function (inv, s, v) { return " Investing the same " + inv + " all at once in " + s + " would have given " + v + "."; },
-      value: "Portfolio value", invested: "Amount invested",
+      value: "Portfolio value", invested: "Amount invested", investedReal: "Invested, in today's money",
+      real: function (p, cut) { return " After inflation, the annual return was <b>" + p + "</b>" + (cut ? " (inflation data up to " + cut + ")" : "") + "."; },
       head: ["Date", "Invested", "Value", "Gain"], more: "Show more", less: "Show less",
       updated: function (e) { return "Data up to " + e + ", updated every month."; }
     },
@@ -42,7 +43,8 @@
       turned: function (inv, val) { return ", was <b>" + inv + "</b> uitgegroeid tot <b>" + val + "</b>."; },
       irr: function (p) { return " Dat is een jaarlijks rendement van <b>" + p + "</b> op je ingelegde geld."; },
       lump: function (inv, s, v) { return " Hetzelfde bedrag van " + inv + " in één keer beleggen in " + s + " had " + v + " opgeleverd."; },
-      value: "Waarde portefeuille", invested: "Ingelegd bedrag",
+      value: "Waarde portefeuille", invested: "Ingelegd bedrag", investedReal: "Ingelegd, in geld van nu",
+      real: function (p, cut) { return " Na inflatie was het jaarlijkse rendement <b>" + p + "</b>" + (cut ? " (inflatiecijfers tot " + cut + ")" : "") + "."; },
       head: ["Datum", "Ingelegd", "Waarde", "Winst"], more: "Toon meer", less: "Toon minder",
       updated: function (e) { return "Gegevens tot " + e + ", maandelijks bijgewerkt."; }
     },
@@ -62,7 +64,8 @@
       turned: function (inv, val) { return " zamieniłaby <b>" + inv + "</b> w <b>" + val + "</b>."; },
       irr: function (p) { return " To roczna stopa zwrotu <b>" + p + "</b> od wpłaconych pieniędzy."; },
       lump: function (inv, s, v) { return " Jednorazowe zainwestowanie tej samej kwoty (" + inv + ") w " + s + " dałoby " + v + "."; },
-      value: "Wartość portfela", invested: "Wpłacona kwota",
+      value: "Wartość portfela", invested: "Wpłacona kwota", investedReal: "Wpłaty w dzisiejszych pieniądzach",
+      real: function (p, cut) { return " Po uwzględnieniu inflacji roczna stopa zwrotu wyniosła <b>" + p + "</b>" + (cut ? " (dane o inflacji do " + cut + ")" : "") + "."; },
       head: ["Data", "Wpłaty", "Wartość", "Zysk"], more: "Pokaż więcej", less: "Pokaż mniej",
       updated: function (e) { return "Dane do " + e + ", aktualizowane co miesiąc."; }
     }
@@ -88,7 +91,8 @@
       initial: "Startbedrag (optioneel)", initialHelp: "Een eenmalig bedrag in de eerste maand, bovenop het maandbedrag. Laat 0 staan als je alleen maandelijks belegt.",
       sm: "Startmaand", sy: "Startjaar", em: "Eindmaand", ey: "Eindjaar", calc: "Berekenen",
       empty: "Kies waarin je belegt, het bedrag en de datums en klik op <b>Berekenen</b> om de resultaten te zien.",
-      results: "Resultaten", final: "Eindwaarde", invested: "Totaal ingelegd", gain: "Winst", irr: "Jaarlijks rendement op je geld",
+      results: "Resultaten", final: "Eindwaarde", invested: "Totaal ingelegd", investedReal: "Ingelegd, in geld van nu", irrReal: "Jaarlijks rendement na inflatie",
+      realHelp: "Elke inleg omgerekend naar de prijzen van de eindmaand met de inflatie van je valuta: HICP van de eurozone (euro) of CPI van de VS (dollar).", gain: "Winst", irr: "Jaarlijks rendement op je geld",
       lump: "Zelfde totaal in één keer belegd", evolution: "Verloop", chart: "Grafiek", table: "Tabel",
       note: "Rendementen uit het verleden bieden geen garantie voor de toekomst. De simulatie houdt geen rekening met kosten, spreads en belastingen.",
       menu: { textChart: "Grafiek downloaden", textTable: "Tabel downloaden", textShare: "Resultaten delen", textCopied: "Link gekopieerd", textMenu: "Opties" },
@@ -103,7 +107,8 @@
       initial: "Kwota początkowa (opcjonalnie)", initialHelp: "Jednorazowa kwota zainwestowana w pierwszym miesiącu, oprócz kwoty miesięcznej. Zostaw 0, jeśli inwestujesz tylko co miesiąc.",
       sm: "Miesiąc początkowy", sy: "Rok początkowy", em: "Miesiąc końcowy", ey: "Rok końcowy", calc: "Oblicz",
       empty: "Wybierz, w co inwestujesz, kwotę i daty, a następnie kliknij <b>Oblicz</b>, aby zobaczyć wyniki.",
-      results: "Wyniki", final: "Wartość końcowa", invested: "Łącznie wpłacono", gain: "Zysk", irr: "Roczna stopa zwrotu",
+      results: "Wyniki", final: "Wartość końcowa", invested: "Łącznie wpłacono", investedReal: "Wpłaty w dzisiejszych pieniądzach", irrReal: "Roczna stopa zwrotu po inflacji",
+      realHelp: "Każda wpłata przeliczona na ceny z miesiąca końcowego według inflacji danej waluty: HICP Polski (złoty), HICP strefy euro (euro) lub CPI USA (dolar).", gain: "Zysk", irr: "Roczna stopa zwrotu",
       lump: "Ta sama kwota jednorazowo", evolution: "Przebieg", chart: "Wykres", table: "Tabela",
       note: "Wyniki z przeszłości nie gwarantują przyszłych wyników. Symulacja nie uwzględnia opłat, spreadów ani podatków.",
       menu: { textChart: "Pobierz wykres", textTable: "Pobierz tabelę", textShare: "Udostępnij wyniki", textCopied: "Link skopiowany", textMenu: "Opcje", file: "kalkulator-dca" },
@@ -243,6 +248,8 @@
       $("r-gain").textContent = money(r.gain) + " (" + pct(r.gainPct) + ")";
       $("r-gain").className = r.gain >= 0 ? "lfk-pos" : "lfk-neg";
       $("r-irr").textContent = r.irr == null ? "-" : pct(r.irr * 100);
+      $("r-real").textContent = r.investedReal == null ? "-" : money(r.investedReal);
+      $("r-irr-real").textContent = r.irrReal == null ? "-" : pct(r.irrReal * 100);
       $("r-lump").textContent = money(r.lump);
       $("r-lump").parentElement.hidden = !(o.monthly > 0 && r.months > 1);
       var subj = L.subject[o.asset];
@@ -251,6 +258,7 @@
         : L.once(money(o.initial), subj, label(o.start), label(o.end));
       $("r-text").innerHTML = what + L.turned(money(r.invested), money(r.value)) +
         (r.irr == null ? "" : L.irr(pct(r.irr * 100))) +
+        (r.irrReal == null ? "" : L.real(pct(r.irrReal * 100), r.cpiEnd && r.cpiEnd < o.end ? label(r.cpiEnd) : "")) +
         (o.monthly > 0 && r.months > 1 ? L.lump(money(r.invested), label(o.start), money(r.lump)) : "");
 
       // Chart: value vs amount invested, one point per month
@@ -260,7 +268,9 @@
         datasets: [
           { label: L.value, data: r.rows.map(function (x) { return Math.round(x.value); }) },
           { label: L.invested, data: r.rows.map(function (x) { return Math.round(x.invested); }) }
-        ]
+        ].concat(r.investedReal == null ? [] : [
+          { label: L.investedReal, data: r.rows.map(function (x) { return Math.round(x.investedReal); }) }
+        ])
       });
       // Table: one row per year end (December) plus the last month
       var rows = r.rows.filter(function (x, i) { return x.ym.slice(5) === "12" || i === r.rows.length - 1; });

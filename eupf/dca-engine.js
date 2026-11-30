@@ -56,7 +56,7 @@
       for (var t = 0; t < flows.length; t++) v += flows[t] / Math.pow(1 + r, t);
       return v;
     }
-    var lo = -0.2, hi = 0.5, flo = npv(lo), fhi = npv(hi);
+    var lo = -0.5, hi = 2, flo = npv(lo), fhi = npv(hi);
     if (flo * fhi > 0) return null;
     for (var k = 0; k < 200; k++) {
       var mid = (lo + hi) / 2, f = npv(mid);
@@ -66,12 +66,25 @@
     return Math.pow(1 + (lo + hi) / 2, 12) - 1;
   }
 
-  /* opts: {asset, ccy: "EUR"|"USD", monthly, initial, start: "YYYY-MM", end: "YYYY-MM"} */
+  // Consumer price index of the currency: euro area HICP (EUR), Poland HICP (PLN), US CPI-U (USD).
+  // A month after the index's last published month uses the last value (prices are published with a lag).
+  var CPI = { EUR: "cpi_eur", PLN: "cpi_pln", USD: "cpi_usd" };
+  function cpi(M, ccy, ym) {
+    var s = M[CPI[ccy]];
+    if (!s) return null;
+    if (ym > s.end) ym = s.end;
+    var i = ymIndex(s.start, ym);
+    return i < 0 || i >= s.values.length ? null : s.values[i];
+  }
+
+  /* opts: {asset, ccy: "EUR"|"USD"|"PLN", monthly, initial, start: "YYYY-MM", end: "YYYY-MM"} */
   function run(M, o) {
     var r = range(M, o.asset, o.ccy);
     if (o.start < r.start || o.end > r.end || o.start > o.end) return { error: "range", range: r };
     var n = ymIndex(o.start, o.end) + 1;
     var units = 0, invested = 0, rows = [], flows = [];
+    // Inflation: each payment restated in prices of the end month (and, for the chart, of each month)
+    var cEnd = cpi(M, o.ccy, o.end), hasCpi = cEnd != null, real = [], deflated = 0;
     for (var k = 0; k < n; k++) {
       var ym = addMonths(o.start, k);
       var p = price(M, o.asset, ym, o.ccy);
@@ -79,10 +92,14 @@
       units += buy / p;
       invested += buy;
       flows.push(-buy);
-      rows.push({ ym: ym, invested: invested, value: units * p, price: p });
+      var c = hasCpi ? cpi(M, o.ccy, ym) : null;
+      if (c == null) hasCpi = false;
+      else { deflated += buy / c; real.push(-buy * cEnd / c); }
+      rows.push({ ym: ym, invested: invested, value: units * p, price: p, investedReal: hasCpi ? deflated * c : null });
     }
     var last = rows[rows.length - 1];
     flows[flows.length - 1] += last.value;
+    if (hasCpi) real[real.length - 1] += last.value;
     // Lump sum: the same total invested all at once at the start month close
     var p0 = price(M, o.asset, o.start, o.ccy), pN = last.price;
     var lump = invested * (pN / p0);
@@ -97,11 +114,15 @@
       lump: lump,
       lumpAnnual: years > 0 ? Math.pow(pN / p0, 1 / years) - 1 : null,
       avgCost: invested / units,
+      // Inflation-adjusted (null when the price index does not cover the period)
+      investedReal: hasCpi ? deflated * cEnd : null,
+      irrReal: hasCpi && n > 1 ? irrAnnual(real) : null,
+      cpiEnd: M[CPI[o.ccy]] ? M[CPI[o.ccy]].end : null,
       lastPrice: pN,
       rows: rows
     };
   }
 
-  root.EUPFDCA = { run: run, range: range, price: price, addMonths: addMonths, ymIndex: ymIndex, irrAnnual: irrAnnual };
+  root.EUPFDCA = { run: run, range: range, price: price, addMonths: addMonths, ymIndex: ymIndex, irrAnnual: irrAnnual, cpi: cpi };
   if (typeof module !== "undefined") module.exports = root.EUPFDCA;
 })(typeof window !== "undefined" ? window : globalThis);
