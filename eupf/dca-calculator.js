@@ -15,15 +15,15 @@
       errOrder: "The end date must be after the start date.",
       errRange: function (a, b) { return "Choose dates between " + a + " and " + b + "."; },
       monthly: function (amt, subj, ini, s, e, n) {
-        return "Investing <b>" + amt + "</b> a month in " + subj + (ini ? ", plus <b>" + ini + "</b> at the start," : "") +
+        return "Investing " + amt + " a month in " + subj + (ini ? ", plus " + ini + " at the start," : "") +
           " from " + s + " to " + e + " (" + n + (n === 1 ? " monthly purchase" : " monthly purchases") + ")";
       },
-      once: function (amt, subj, s, e) { return "Investing <b>" + amt + "</b> in " + subj + " in " + s + " and holding it to " + e; },
-      turned: function (inv, val) { return " would have turned <b>" + inv + "</b> into <b>" + val + "</b>."; },
-      irr: function (p) { return " That is an annual return of <b>" + p + "</b> on the money you put in."; },
+      once: function (amt, subj, s, e) { return "Investing " + amt + " in " + subj + " in " + s + " and holding it to " + e; },
+      turned: function (inv, val) { return " would have turned " + inv + " into <b>" + val + "</b>."; },
+      irr: function (p) { return " That is an annual return of " + p + " on the money you put in."; },
       lump: function (inv, s, v) { return " Investing the same " + inv + " all at once in " + s + " would have given " + v + "."; },
       value: "Portfolio value", invested: "Amount invested", investedReal: "Invested, in today's money",
-      real: function (p, cut) { return " After inflation, the annual return was <b>" + p + "</b>" + (cut ? " (inflation data up to " + cut + ")" : "") + "."; },
+      real: function (p, cut) { return " After inflation, the annual return was " + p + "" + (cut ? " (inflation data up to " + cut + ")" : "") + "."; },
       head: ["Date", "Invested", "Value", "Gain"], more: "Show more", less: "Show less",
       updated: function (e) { return "Data up to " + e + ", updated every month."; }
     },
@@ -36,15 +36,15 @@
       errOrder: "De einddatum moet na de startdatum liggen.",
       errRange: function (a, b) { return "Kies datums tussen " + a + " en " + b + "."; },
       monthly: function (amt, subj, ini, s, e, n) {
-        return "Als je van " + s + " tot " + e + " elke maand <b>" + amt + "</b> in " + subj + " had belegd" +
-          (ini ? ", plus <b>" + ini + "</b> bij de start," : "") + " (" + n + (n === 1 ? " maandelijkse aankoop" : " maandelijkse aankopen") + ")";
+        return "Als je van " + s + " tot " + e + " elke maand " + amt + " in " + subj + " had belegd" +
+          (ini ? ", plus " + ini + " bij de start," : "") + " (" + n + (n === 1 ? " maandelijkse aankoop" : " maandelijkse aankopen") + ")";
       },
-      once: function (amt, subj, s, e) { return "Als je in " + s + " <b>" + amt + "</b> in " + subj + " had belegd en dat tot " + e + " had aangehouden"; },
-      turned: function (inv, val) { return ", was <b>" + inv + "</b> uitgegroeid tot <b>" + val + "</b>."; },
-      irr: function (p) { return " Dat is een jaarlijks rendement van <b>" + p + "</b> op je ingelegde geld."; },
+      once: function (amt, subj, s, e) { return "Als je in " + s + " " + amt + " in " + subj + " had belegd en dat tot " + e + " had aangehouden"; },
+      turned: function (inv, val) { return ", was " + inv + " uitgegroeid tot <b>" + val + "</b>."; },
+      irr: function (p) { return " Dat is een jaarlijks rendement van " + p + " op je ingelegde geld."; },
       lump: function (inv, s, v) { return " Hetzelfde bedrag van " + inv + " in één keer beleggen in " + s + " had " + v + " opgeleverd."; },
       value: "Waarde portefeuille", invested: "Ingelegd bedrag", investedReal: "Ingelegd, in geld van nu",
-      real: function (p, cut) { return " Na inflatie was het jaarlijkse rendement <b>" + p + "</b>" + (cut ? " (inflatiecijfers tot " + cut + ")" : "") + "."; },
+      real: function (p, cut) { return " Na inflatie was het jaarlijkse rendement " + p + "" + (cut ? " (inflatiecijfers tot " + cut + ")" : "") + "."; },
       head: ["Datum", "Ingelegd", "Waarde", "Winst"], more: "Toon meer", less: "Toon minder",
       updated: function (e) { return "Gegevens tot " + e + ", maandelijks bijgewerkt."; }
     },
@@ -57,15 +57,15 @@
       errOrder: "Data końcowa musi być późniejsza niż data początkowa.",
       errRange: function (a, b) { return "Wybierz daty między " + a + " a " + b + "."; },
       monthly: function (amt, subj, ini, s, e, n) {
-        return "Inwestycja <b>" + amt + "</b> miesięcznie w " + subj + (ini ? " oraz <b>" + ini + "</b> na start" : "") +
+        return "Inwestycja " + amt + " miesięcznie w " + subj + (ini ? " oraz " + ini + " na start" : "") +
           " od " + s + " do " + e + " (" + n + " " + plPurchases(n) + ")";
       },
-      once: function (amt, subj, s, e) { return "Jednorazowa inwestycja <b>" + amt + "</b> w " + subj + " w " + s + ", utrzymana do " + e + ","; },
-      turned: function (inv, val) { return " zamieniłaby <b>" + inv + "</b> w <b>" + val + "</b>."; },
-      irr: function (p) { return " To roczna stopa zwrotu <b>" + p + "</b> od wpłaconych pieniędzy."; },
+      once: function (amt, subj, s, e) { return "Jednorazowa inwestycja " + amt + " w " + subj + " w " + s + ", utrzymana do " + e + ","; },
+      turned: function (inv, val) { return " zamieniłaby " + inv + " w <b>" + val + "</b>."; },
+      irr: function (p) { return " To roczna stopa zwrotu " + p + " od wpłaconych pieniędzy."; },
       lump: function (inv, s, v) { return " Jednorazowe zainwestowanie tej samej kwoty (" + inv + ") w " + s + " dałoby " + v + "."; },
       value: "Wartość portfela", invested: "Wpłacona kwota", investedReal: "Wpłaty w dzisiejszych pieniądzach",
-      real: function (p, cut) { return " Po uwzględnieniu inflacji roczna stopa zwrotu wyniosła <b>" + p + "</b>" + (cut ? " (dane o inflacji do " + cut + ")" : "") + "."; },
+      real: function (p, cut) { return " Po uwzględnieniu inflacji roczna stopa zwrotu wyniosła " + p + "" + (cut ? " (dane o inflacji do " + cut + ")" : "") + "."; },
       head: ["Data", "Wpłaty", "Wartość", "Zysk"], more: "Pokaż więcej", less: "Pokaż mniej",
       updated: function (e) { return "Dane do " + e + ", aktualizowane co miesiąc."; }
     }
@@ -248,7 +248,6 @@
       $("r-gain").textContent = money(r.gain) + " (" + pct(r.gainPct) + ")";
       $("r-gain").className = r.gain >= 0 ? "lfk-pos" : "lfk-neg";
       $("r-irr").textContent = r.irr == null ? "-" : pct(r.irr * 100);
-      $("r-real").textContent = r.investedReal == null ? "-" : money(r.investedReal);
       $("r-irr-real").textContent = r.irrReal == null ? "-" : pct(r.irrReal * 100);
       $("r-lump").textContent = money(r.lump);
       $("r-lump").parentElement.hidden = !(o.monthly > 0 && r.months > 1);
@@ -268,9 +267,7 @@
         datasets: [
           { label: L.value, data: r.rows.map(function (x) { return Math.round(x.value); }) },
           { label: L.invested, data: r.rows.map(function (x) { return Math.round(x.invested); }) }
-        ].concat(r.investedReal == null ? [] : [
-          { label: L.investedReal, data: r.rows.map(function (x) { return Math.round(x.investedReal); }) }
-        ])
+        ]
       });
       // Table: one row per year end (December) plus the last month
       var rows = r.rows.filter(function (x, i) { return x.ym.slice(5) === "12" || i === r.rows.length - 1; });
@@ -285,7 +282,27 @@
     var pub = document.getElementById("dca-pub");
     if (pub) $("dca-results").insertBefore(pub, $("dca-evolution"));
 
-    LFK.calc($("dca-calc"), { results: "#dca-results", empty: "#dca-empty", run: draw });
+    LFK.calc($("dca-calc"), { results: "#dca-results", empty: "#dca-empty", run: draw, scroll: false });
+    // Scroll so the Results card sits just under the site's fixed navbar (the form card goes out of view)
+    function navHeight() {
+      var h = 0;
+      document.querySelectorAll("body *").forEach(function (el) {
+        if (el.offsetHeight > 0 && el.offsetHeight < 200) {
+          var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+          if ((cs.position === "fixed" || cs.position === "sticky") && r.top <= 0 && r.bottom > h && r.width > window.innerWidth / 2) h = r.bottom;
+        }
+      });
+      return h;
+    }
+    $("dca-calc").addEventListener("click", function () {
+      setTimeout(function () {
+        if ($("dca-results").hidden) return;
+        var card = $("dca-results").querySelector(".lfk-card");
+        var top = Math.max(0, card.getBoundingClientRect().top + window.pageYOffset - navHeight() - 16);
+        if (window.lenis && typeof window.lenis.scrollTo === "function") window.lenis.scrollTo(top);
+        else { try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { window.scrollTo(0, top); } }
+      }, 50);
+    });
     LFK.views($("dca-evolution"));
     if (LFK.restore && LFK.restore("#dca-form")) { refreshDates(false); syncUnits(); $("dca-calc").click(); }
 
