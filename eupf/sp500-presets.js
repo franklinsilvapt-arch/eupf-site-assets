@@ -80,9 +80,9 @@
     return e.children.length === 0 && /\d{2}[\/.]\d{2}[\/.]\d{4}/.test(e.textContent);
   });
 
+  // Always a decimal comma: calculadora-sp500.js reads "." as a thousands separator
   function fmt(v) {
-    var s = v.toFixed(2);
-    return lang === "pl" ? s : s.replace(".", ",");
+    return v.toFixed(2).replace(".", ",");
   }
 
   var ccy = lang === "pl" ? "USD" : "EUR";
