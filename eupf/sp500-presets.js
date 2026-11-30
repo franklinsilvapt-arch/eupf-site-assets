@@ -10,10 +10,11 @@
     MSCI World and MSCI ACWI (net return) over the last 20 full years in the data, in USD
     or in EUR (USD values converted with the ECB reference rate at each month-end).
     The data is refreshed monthly by GitHub Actions, so the presets never go stale.
-  - Adds a "Currency" choice (€ / $) on the English and Dutch pages. The Polish page
-    keeps USD returns as before (its translation shows amounts in złoty).
+  - Adds a "Currency" choice: € / $ on the English and Dutch pages, zł / € / $ on the
+    Polish page (złoty by default; PLN values use the ECB EUR/USD and EUR/PLN rates).
   - Rewrites the note under "Expected return" with the real period, in the page language.
-  - Sets window.__eupfCcy, which calculadora-sp500.js uses to format amounts.
+  - Sets window.__eupfCcy (and, on the Polish page, window.__eupfFmt), which
+    calculadora-sp500.js uses to format amounts.
 */
 (function () {
   var M = window.__eupfMarkets && window.__eupfMarkets.series;
@@ -35,15 +36,20 @@
     return Math.floor(t / 12) + "-" + ("0" + ((t % 12) + 1)).slice(-2);
   }
   // Last month that every series has
-  var end = [M.sp500, M.msciworld, M.msciacwi, M.eurusd].map(function (s) { return s.end; }).sort()[0];
+  var hasPln = !!(M.eurpln && M.eurpln.values);
+  var end = [M.sp500, M.msciworld, M.msciacwi, M.eurusd].concat(lang === "pl" && hasPln ? [M.eurpln] : []).map(function (s) { return s.end; }).sort()[0];
   var start = shift(end, -12 * YEARS);
 
   function annualized(key, ccy) {
     var s = M[key], a = at(s, start), b = at(s, end);
     if (a == null || b == null) return null;
-    if (ccy === "EUR") {
+    if (ccy === "EUR" || ccy === "PLN") {
       a = a / at(M.eurusd, start);
       b = b / at(M.eurusd, end);
+    }
+    if (ccy === "PLN") {
+      a = a * at(M.eurpln, start);
+      b = b * at(M.eurpln, end);
     }
     return (Math.pow(b / a, 1 / YEARS) - 1) * 100;
   }
@@ -66,9 +72,9 @@
         ", in " + (ccy === "EUR" ? "euro" : "Amerikaanse dollar") + ", met herbelegde dividenden (S&P 500 total return, MSCI World en MSCI ACWI net return). " +
         "Ze worden elke maand bijgewerkt. Rendementen uit het verleden bieden geen garantie voor de toekomst en mogen niet de enige factor zijn bij de keuze van een beleggingsproduct of -strategie.";
     },
-    pl: function () {
+    pl: function (ccy) {
       return "Ustawione zwroty to zannualizowane zwroty z 20 lat, od " + lastDay(start) + " do " + lastDay(end) +
-        ", w dolarach amerykańskich, z reinwestowaną dywidendą (S&P 500 total return, MSCI World i MSCI ACWI net return). " +
+        ", " + ({ PLN: "w złotych", EUR: "w euro", USD: "w dolarach amerykańskich" }[ccy]) + ", z reinwestowaną dywidendą (S&P 500 total return, MSCI World i MSCI ACWI net return). " +
         "Aktualizujemy je co miesiąc. Wyniki z przeszłości nie gwarantują przyszłych rezultatów i nie powinny być jedynym czynnikiem przy wyborze produktu lub strategii inwestycyjnej.";
     }
   };
@@ -85,10 +91,18 @@
     return v.toFixed(2).replace(".", ",");
   }
 
-  var ccy = lang === "pl" ? "USD" : "EUR";
+  var ccy = lang === "pl" ? (hasPln ? "PLN" : "USD") : "EUR";
+  var SYM = { EUR: "€", USD: "$", PLN: "zł" };
+
+  // Polish number format: 45 315,68 zł / 45 315,68 € / 45 315,68 USD
+  function plMoney(v) {
+    var p = Math.abs(v).toFixed(2).split(".");
+    return (v < 0 ? "-" : "") + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "," + p[1] + "\u00a0" + (ccy === "USD" ? "USD" : SYM[ccy]);
+  }
 
   function apply() {
-    window.__eupfCcy = ccy === "EUR" ? "€" : "$";
+    window.__eupfCcy = SYM[ccy];
+    if (lang === "pl") window.__eupfFmt = plMoney;
     radios.forEach(function (r) {
       var label = r.closest("label");
       var name = label && label.querySelector("span") ? label.querySelector("span").textContent.trim() : "";
@@ -100,30 +114,29 @@
       if (r.checked && yieldInput) yieldInput.value = r.value;
     });
     if (noteEl) noteEl.textContent = NOTE[lang](ccy);
-    if (lang !== "pl") {
-      // Unit next to the two amount fields
-      ["initial-investment", "monthly-investment"].forEach(function (t) {
-        var inp = document.querySelector('[data-type="' + t + '"]');
-        var wrap = inp && inp.parentElement;
-        if (!wrap) return;
-        Array.prototype.forEach.call(wrap.querySelectorAll("div"), function (e) {
-          if (e.children.length === 0 && /^[$€]$/.test(e.textContent.trim())) e.textContent = window.__eupfCcy;
-        });
+    // Unit next to the two amount fields
+    ["initial-investment", "monthly-investment"].forEach(function (t) {
+      var inp = document.querySelector('[data-type="' + t + '"]');
+      var wrap = inp && inp.parentElement;
+      if (!wrap) return;
+      Array.prototype.forEach.call(wrap.querySelectorAll("div"), function (e) {
+        if (e.children.length === 0 && /^([$€]|zł)$/.test(e.textContent.trim())) e.textContent = window.__eupfCcy;
       });
-    }
+    });
   }
 
-  // Currency choice (EN and NL), built with the same Webflow classes as the return radios
-  if (lang !== "pl") {
+  // Currency choice, built with the same Webflow classes as the return radios
+  var OPTS = lang === "pl" && hasPln ? [["PLN", "zł PLN"], ["EUR", "€ EUR"], ["USD", "$ USD"]] : [["EUR", "€ EUR"], ["USD", "$ USD"]];
+  {
     var form = yieldInput && yieldInput.closest("form");
     if (form) {
-      var LBL = { en: "Currency", nl: "Valuta" }[lang];
+      var LBL = { en: "Currency", nl: "Valuta", pl: "Waluta" }[lang];
       var wrap = document.createElement("div");
       wrap.className = "form_field-wrapper is-radios";
       wrap.innerHTML =
         '<div class="form-label-info_wrapper-2"><label class="form_label-2">' + LBL + "</label></div>" +
         '<div class="radio-group">' +
-        [["EUR", "€ EUR"], ["USD", "$ USD"]].map(function (o) {
+        OPTS.map(function (o) {
           return '<label class="form_radio-2 w-radio"><div class="w-form-formradioinput w-form-formradioinput--inputType-custom form_radio-icon-2 w-radio-input' +
             (o[0] === ccy ? " w--redirected-checked" : "") + '"></div><input type="radio" name="eupf-ccy" value="' + o[0] + '"' +
             (o[0] === ccy ? " checked" : "") + ' style="opacity:0;position:absolute;z-index:-1"><span class="form_radio-label-2 w-form-label">' + o[1] + "</span></label>";
