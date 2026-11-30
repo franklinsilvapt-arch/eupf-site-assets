@@ -109,6 +109,8 @@
   }
   /* Jednostka przy polach kwoty: "$" -> "zł" */
   function inputUnits() {
+    // sp500-presets.js sets the unit itself when the reader picks € or $
+    if (window.__eupfCcy && window.__eupfCcy !== "zł") return;
     var els = document.querySelectorAll(".input-text-position div");
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
