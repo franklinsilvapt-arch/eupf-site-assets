@@ -2582,7 +2582,7 @@
     },
     "cartao": {
      "v": "Gratis",
-     "s": "Mastercard-betaalpas, ook verzending gratis. Extra passen gratis",
+     "s": "Я42 Mastercard-betaalpas, ook verzending gratis. Extra passen gratis",
      "src": "https://www.openbank.nl/assets/static/nl/pdf/Products/Informatie_Vergoedingen_Commissies_Open_Betaalrekening.pdf"
     },
     "credito": {
@@ -2804,6 +2804,11 @@
    },
    "tags": [
     {
+     "t": "2% cashback op kaartbetalingen",
+     "i": "gift",
+     "s": "Voor rekeningen geopend vanaf 1 juni 2026, de eerste 3 maanden na activering. Maximaal €1.000 per maand en €3.000 in totaal"
+    },
+    {
      "t": "Geen bank",
      "w": 1,
      "i": "shx",
@@ -2844,16 +2849,16 @@
     "cartoes": {
      "v": "5 virtuele kaarten",
      "s": "Mollie geeft nog geen fysieke kaart uit",
-     "src": "https://help.mollie.com/hc/nl/articles/28583223552530-Hoe-maak-ik-een-betaalkaart-aan-voor-mijn-Mollie-zakelijke-rekening"
+     "src": "https://help.mollie.com/hc/en-us/articles/28583223552530-How-can-I-create-a-debit-card-for-my-Mollie-business-account"
     },
     "levant": {
      "v": "Nee",
      "s": "Zonder fysieke kaart kun je niet pinnen",
-     "src": "https://help.mollie.com/hc/nl/articles/28583223552530-Hoe-maak-ik-een-betaalkaart-aan-voor-mijn-Mollie-zakelijke-rekening"
+     "src": "https://help.mollie.com/hc/en-us/articles/28583223552530-How-can-I-create-a-debit-card-for-my-Mollie-business-account"
     },
     "cambio": {
      "v": "Wisselkoers van Mollie",
-     "s": "Kaartbetalingen in andere valuta tegen een koers die Mollie vaststelt. Overboeken alleen in euro",
+     "s": "Kaartbetalingen in andere valuta tegen een koers die Mollie vaststelt",
      "src": "https://secure.mollie.nl/legal/business-account-terms"
     },
     "iban": {
