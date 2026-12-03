@@ -1,5 +1,5 @@
 {
- "verificado": "3 november 2026",
+ "verificado": "3 december 2026",
  "comparar": {
   "particular": [
    "ing",
@@ -242,7 +242,7 @@
     "manut": {
      "v": "€3,60 per maand",
      "s": "Rabo Standaard, met gratis betaalpas en Apple Pay en Google Pay",
-     "src": "https://www.rabobank.nl/particulieren/betalen/bankrekening/rabo-basispakket"
+     "src": "https://www.rabobank.nl/particulieren/betalen/betaalproducten/kosten-voorwaarden"
     },
     "cartao": {
      "v": "Inbegrepen",
@@ -457,7 +457,15 @@
     "entidade": {
      "v": "ABN AMRO Bank N.V."
     }
-   }
+   },
+   "tags": [
+    {
+     "t": "Tot €125 welkomstbonus",
+     "i": "gift",
+     "s": "Nieuwe klanten met code ABN125: €75 na 25 betalingen met de nieuwe pas, plus €50 bij Direct Sparen en minimaal €150 sparen binnen 3 maanden. Actie tot en met 31 december 2026",
+     "ate": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "asn",
@@ -609,6 +617,12 @@
      "t": "Ook SNS en RegioBank",
      "i": "ok",
      "s": "SNS Bank en RegioBank zijn namen van ASN Bank N.V."
+    },
+    {
+     "t": "Tot 3,30% spaarrente",
+     "i": "gift",
+     "s": "Tijdelijke bonusrente van 2% over extra spaargeld op ASN Sparen in januari tot en met maart 2027. Storten tot en met 30 december 2026",
+     "ate": "2026-12-30"
     }
    ]
   },
@@ -668,7 +682,7 @@
     "ideal": true,
     "cartaoFisico": true,
     "cartaoGratis": true,
-    "jurosMax": 1.25,
+    "jurosMax": 1.15,
     "jurosWaar": "Internet Sparen, tot €10.000",
     "numerario": false,
     "garantia": "NL",
@@ -723,11 +737,11 @@
     "rood": {
      "v": "Tot €1.000",
      "s": "8% effectieve rente per jaar. Ongeoorloofd 12%",
-     "src": "https://www.triodos.nl/downloads/informatiedocument-vergoedingen-betaalrekening?id=1c5f1621483d"
+     "src": "https://www.triodos.nl/betalen/internet-betaalrekening"
     },
     "poupanca": {
-     "v": "1,25% tot €10.000",
-     "s": "Internet Sparen, variabel. €10.000 tot €25.000: 1,10%. Vanaf €25.000: 1,00%",
+     "v": "1,15% tot €10.000",
+     "s": "Internet Sparen, variabel. €10.000 tot €100.000: 0,90%. Vanaf €100.000: 0,80%",
      "src": "https://www.triodos.nl/sparen/internet-sparen"
     },
     "regulador": {
@@ -771,8 +785,8 @@
    },
    "promo": {
     "m": 12,
-    "t": "12 maanden gratis bij aanvraag tot en met 30 november",
-    "ate": "2026-11-30"
+    "t": "12 maanden gratis bij aanvraag tot en met 31 maart 2027",
+    "ate": "2027-03-31"
    },
    "ab": {
     "v": "Vanaf 18 jaar",
@@ -987,7 +1001,7 @@
     },
     "rood": {
      "v": "Nee",
-     "s": "Geen rood staan. Wel optioneel krediet op de creditcard, €500 tot €5.000 tegen 12% variabele rente na 8 rentevrije dagen, nu alleen voor de eerste 1.000 toegelaten klanten in Nederland",
+     "s": "Geen rood staan. Wel optioneel krediet op de creditcard, €1.000 tot €5.000 tegen 12% variabele rente na 8 rentevrije dagen, nu alleen voor de eerste 1.000 toegelaten klanten in Nederland",
      "src": "https://help.bunq.com/en/articles/credit-card-limit"
     },
     "poupanca": {
@@ -1055,7 +1069,7 @@
     "ideal": true,
     "cartaoFisico": true,
     "cartaoGratis": false,
-    "jurosMax": 2.0,
+    "jurosMax": 2.5,
     "jurosWaar": "Spaarrekening, tot €2.500",
     "numerario": false,
     "garantia": "LT",
@@ -1113,8 +1127,8 @@
      "src": "https://help.revolut.com/en-NL/help/more/question-credit-eligible-countries/"
     },
     "poupanca": {
-     "v": "2,00% tot €2.500",
-     "s": "Spaarrekening met directe toegang, variabel. Daarboven 1,00%",
+     "v": "2,50% tot €2.500",
+     "s": "Spaarrekening met directe toegang, variabel. Daarboven 1,25%",
      "src": "https://www.revolut.com/en-NL/legal/pre-contractual-information-instant-access-savings-account/"
     },
     "regulador": {
@@ -1300,9 +1314,9 @@
     "href": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen"
    },
    "promo": {
-    "m": 12,
-    "t": "12 maanden gratis bij aanvraag tot en met 30 november",
-    "ate": "2026-11-30"
+    "m": 6,
+    "t": "6 maanden gratis bij aanvraag tot en met 31 januari 2027",
+    "ate": "2027-01-31"
    },
    "custoNota": "Bv: €11 per maand",
    "src": "https://www.knab.nl/zakelijk/producten/rente-tarieven",
@@ -1384,7 +1398,7 @@
     },
     "abertura": {
      "v": "Via de Knab App",
-     "s": "Met KvK-nummer en Nederlands ID. Beoordeling meestal binnen 5 werkdagen",
+     "s": "Met KvK-nummer en Nederlands ID. Vaak dezelfde dag te gebruiken, extra controles duren tot 3 werkdagen",
      "src": "https://www.knab.nl/zakelijk/betalen/zakelijke-rekening-openen"
     },
     "overstap": {
@@ -1405,7 +1419,15 @@
     "entidade": {
      "v": "BAWAG AG, Branch Netherlands (Knab)"
     }
-   }
+   },
+   "tags": [
+    {
+     "t": "€250 welkomstbonus voor een bv",
+     "i": "gift",
+     "s": "Open een zakelijke rekening voor een bv tot en met 31 december 2026. Binnen 2 maanden minimaal 5 transacties en €5.000 storten",
+     "ate": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "bunq-business",
@@ -1543,6 +1565,12 @@
      "t": "Starters: 6 maanden gratis",
      "i": "cal",
      "s": "Gratis betalen voor starters. KvK-inschrijving korter dan 1 jaar en eerste zakelijke rekening bij Rabobank"
+    },
+    {
+     "t": "Starters: €100 cadeau",
+     "i": "gift",
+     "s": "Voor starters die voor het eerst zakelijk klant worden en de rekening openen tot en met 20 december 2026. Bovenop het startersvoordeel",
+     "ate": "2026-12-20"
     }
    ],
    "src": "https://media.rabobank.com/m/375cf723680be56d/original/Tarieven-Rabo-ZZP-Rekening.pdf",
@@ -1666,6 +1694,12 @@
      "t": "Starters: 6 maanden gratis",
      "i": "cal",
      "s": "Gratis betalen voor starters. KvK-inschrijving korter dan 1 jaar en eerste zakelijke rekening bij Rabobank"
+    },
+    {
+     "t": "Starters: €100 cadeau",
+     "i": "gift",
+     "s": "Voor starters die voor het eerst zakelijk klant worden en de rekening openen tot en met 20 december 2026. Bovenop het startersvoordeel",
+     "ate": "2026-12-20"
     }
    ],
    "custoNota": "Bv: plus €8,75 klantonderzoek",
@@ -2149,27 +2183,13 @@
    "name": "Qonto",
    "produto": "Starter",
    "tipo": "digital",
-   "tipoTxt": "Betaalinstelling",
+   "tipoTxt": "Bank",
    "entidade": "Qonto",
    "logo": "qonto.png",
    "ini": "Qo",
    "cta": {
     "href": "https://qonto.com/nl"
    },
-   "tags": [
-    {
-     "t": "€250 welkomstbonus",
-     "i": "gift",
-     "s": "Rekening openen tot en met 30 november 2026. Elke maand €800 kaartuitgaven in de eerste 3 maanden",
-     "ate": "2026-11-30"
-    },
-    {
-     "t": "Geen bank",
-     "w": 1,
-     "i": "shx",
-     "s": "Qonto is een betaalinstelling. Er geldt geen depositogarantie"
-    }
-   ],
    "custoNota": "Excl. btw",
    "src": "https://qonto.com/nl/pricing",
    "f": {
@@ -2181,7 +2201,7 @@
     "eenmanszaak": true,
     "vof": true,
     "bv": true,
-    "garantia": null,
+    "garantia": "FR",
     "custoMes": 0,
     "jurosMax": 0,
     "custoAno": 0
@@ -2236,12 +2256,12 @@
      "src": "https://www.geldmaat.nl/nl/diensten/storten/biljetten-storten/"
     },
     "regulador": {
-     "v": "Banque de France (ACPR)",
-     "s": "Franse betaalinstelling"
+     "v": "ECB en ACPR",
+     "s": "Franse kredietinstelling met een vergunning van de ECB"
     },
     "garantia": {
-     "v": "Nee",
-     "s": "Qonto is een betaalinstelling, geen bank. Klantgeld staat gescheiden van het vermogen van Qonto",
+     "v": "Tot €100.000",
+     "s": "Franse depositogarantie (FGDR), per deposant per instelling",
      "src": "https://qonto.com/nl/pricing"
     },
     "rechtsvormen": {
@@ -2261,7 +2281,7 @@
     },
     "juros": {
      "v": "Geen rente op Starter",
-     "s": "Vanaf Smart: 5% gedurende 2 maanden, daarna 1,5%",
+     "s": "Vanaf Smart: 5% gedurende 2 maanden, daarna 1,5%. Wel minimaal 5 transacties per maand",
      "src": "https://qonto.com/nl/pricing"
     },
     "credito": {
@@ -2330,7 +2350,7 @@
    "t": {
     "manut": {
      "v": "€0 per maand",
-     "s": "N26 Standard. Boven €50.000 saldo rekent N26 0,5% per jaar. Smart €4,90, Go €9,90, Metal €16,90 per maand",
+     "s": "N26 Standard. Smart €4,90, Go €9,90, Metal €16,90 per maand",
      "src": "https://docs.n26.com/legal/06+EU/01+Account/en/13account-pricelist-en.pdf"
     },
     "cartao": {
@@ -2497,8 +2517,8 @@
      "src": "https://traderepublic.com/nl-nl/rente"
     },
     "regulador": {
-     "v": "BaFin en Bundesbank",
-     "s": "Duitse bank met een vestiging in Nederland"
+     "v": "BaFin, Bundesbank en DNB",
+     "s": "Duitse bank met een vestiging in Nederland onder toezicht van DNB"
     },
     "garantia": {
      "v": "Tot €100.000",
@@ -2562,7 +2582,7 @@
     },
     "cartao": {
      "v": "Gratis",
-     "s": "Я42 Mastercard-betaalpas, ook verzending gratis. Extra passen gratis",
+     "s": "Mastercard-betaalpas, ook verzending gratis. Extra passen gratis",
      "src": "https://www.openbank.nl/assets/static/nl/pdf/Products/Informatie_Vergoedingen_Commissies_Open_Betaalrekening.pdf"
     },
     "credito": {
@@ -2731,7 +2751,7 @@
     },
     "juros": {
      "v": "Nee",
-     "s": "Finom biedt via Aksys een product op basis van geldmarktfondsen: 5% gedurende 5 maanden, daarna 0,5% voor zzp'ers. Volgens Finom is dat geen spaarproduct",
+     "s": "Finom biedt via Aksys een product op basis van geldmarktfondsen: 5% gedurende 5 maanden, daarna 0,5% voor zzp'ers. Het is een belegging met een klein marktrisico",
      "src": "https://finom.co/en-nl/interest-wallet/"
     },
     "regulador": {
