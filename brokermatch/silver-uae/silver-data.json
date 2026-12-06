@@ -2,12 +2,12 @@
  "spot": {
   "usdOz": 46.353,
   "aedG": 5.473,
-  "at": "2026-12-06T12:05:41Z",
-  "date": "2026-12-06",
+  "at": "2026-12-06T21:20:56Z",
+  "date": "2026-12-07",
   "stale": false
  },
  "prev": {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "aedG": 5.473
  },
  "history": [
@@ -1110,7 +1110,7 @@
  ],
  "historySource": "yahoo",
  "peg": 3.6725,
- "updatedAt": "2026-12-06T12:05:41Z",
+ "updatedAt": "2026-12-06T21:20:56Z",
  "sources": {
   "spot": "api.gold-api.com (XAG)",
   "history": "COMEX silver futures (SI=F) daily close via Yahoo Finance, AED at the 3.6725 peg"
