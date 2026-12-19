@@ -2,7 +2,7 @@
  "spot": {
   "usdOz": 42.907,
   "aedG": 5.066,
-  "at": "2026-12-19T15:04:27Z",
+  "at": "2026-12-19T19:08:52Z",
   "date": "2026-12-19",
   "stale": false
  },
@@ -1114,7 +1114,7 @@
  ],
  "historySource": "yahoo",
  "peg": 3.6725,
- "updatedAt": "2026-12-19T15:04:27Z",
+ "updatedAt": "2026-12-19T19:08:52Z",
  "sources": {
   "spot": "api.gold-api.com (XAG)",
   "history": "COMEX silver futures (SI=F) daily close via Yahoo Finance, AED at the 3.6725 peg"
