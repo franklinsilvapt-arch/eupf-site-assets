@@ -1183,7 +1183,7 @@
     "label": "Naar Revolut Business",
     "href": "https://www.eupersonalfinance.eu/visit/revolutbusiness",
     "aff": "revolutbusiness",
-    "nota": "Bonus van €200 bij openen via onze link, tot en met 31 december 2026."
+    "nota": "Bonus van €100 bij openen via onze link, tot en met 31 december 2027."
    },
    "src": "https://www.revolut.com/en-NL/legal/business-basic-fees/",
    "f": {
@@ -1289,14 +1289,14 @@
    },
    "tags": [
     {
-     "t": "€200 welkomstbonus",
+     "t": "€100 welkomstbonus",
      "i": "gift",
-     "s": "Nieuwe zakelijke klanten: open de rekening via onze link en stort minimaal €0,01. Actie tot en met 31 december 2026",
-     "ate": "2026-12-31"
+     "s": "Nieuwe zakelijke klanten: open de rekening via onze link en stort minimaal €0,01. Actie tot en met 31 december 2027",
+     "ate": "2027-12-31"
     }
    ],
    "review": "https://www.eupersonalfinance.eu/nl/articles/revolut-zakelijke-rekening-bonus",
-   "reviewTxt": "Alles over de €200 bonus"
+   "reviewTxt": "Alles over de €100 bonus"
   },
   {
    "id": "knab-zakelijk",
