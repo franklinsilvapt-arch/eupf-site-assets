@@ -387,7 +387,7 @@
   function shell() {
     root.innerHTML =
       '<div class="cb-meta">' +
-        '<a class="cb-author" href="' + SITE + '/authors/franklin-silva"><span class="cb-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe1f4b3e6c03cba5a6e2_franklin-silva.jpg" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cb-al">Auteur</span><span class="cb-an">Franklin Silva</span></span></a>' +
+        '<a class="cb-author" href="' + SITE + '/authors/franklin-silva"><span class="cb-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe1f4b3e6c03cba5a6e2_franklin-silva.jpg" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cb-al">Auteur</span><span class="cb-an">Franklin C. da Silva</span></span></a>' +
         '<a class="cb-author" href="' + SITE + '/authors/pedro-braz"><span class="cb-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe27339d0478018a43f6_pedro-braz.jpg" alt="" onerror="this.parentNode.textContent=\'PB\'"></span><span><span class="cb-al">Redacteur</span><span class="cb-an">Pedro Braz</span></span></a>' +
         '<span class="cb-author cb-date"><span class="cb-av">' + ico(IC.cal, '') + '</span><span><span class="cb-al">Laatst gecontroleerd</span><span class="cb-an">' + esc(D.verificado) + '</span></span></span>' +
       '</div>' +
