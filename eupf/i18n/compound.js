@@ -201,3 +201,139 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* ======================== NL ======================== */
+/*
+  Box 3 in de rente-op-rente calculator. Twee extra velden (box 3 en fiscale partner) en twee
+  extra regels bij de resultaten. Regels 2027 van de Belastingdienst (gecontroleerd op 28-12-2026):
+  36% over het fictieve rendement (beleggingen 6,38%, spaargeld voorlopig 1,27%) van het vermogen
+  boven 60.280 euro per persoon op 1 januari. Het nieuwe stelsel met werkelijk rendement gaat in per
+  2029 (Rijksoverheid). Elk jaar bijwerken: alleen de waarden in B3.
+  Moet zonder defer na het formulier staan, voordat Finsweet de dropdowns opbouwt.
+*/
+(function () {
+  if (!/^\/nl(\/|$)/.test(location.pathname)) return;
+  var B3 = { jaar: 2027, tarief: 0.36, vrij: 60280, beleggen: 0.0638, sparen: 0.0127 };
+
+  var freq = document.getElementById("Frequ-ncia");
+  var freqW = freq && freq.closest(".form_field-wrapper");
+  var calc = document.getElementById("calcular");
+  if (!freqW || !calc) return;
+
+  function field(type, label, tip, opts, z) {
+    var w = freqW.cloneNode(true), s = w.querySelector("select"), nav = s.parentNode;
+    w.querySelector(".form_label").textContent = label;
+    w.querySelector(".form_label").setAttribute("for", type);
+    w.querySelector(".help-text_wrapper .text-weight-medium > div").textContent = tip;
+    s.id = s.name = type; s.setAttribute("data-name", type); s.setAttribute("data-type", type);
+    s.innerHTML = opts.map(function (o, i) { return '<option value="' + o[0] + '"' + (i ? "" : " selected") + ">" + o[1] + "</option>"; }).join("");
+    nav.querySelectorAll("a").forEach(function (a) { a.remove(); });
+    opts.forEach(function (o, i) {
+      var a = document.createElement("a");
+      a.href = "#"; a.className = "dropdown-calculadora w-dropdown-link" + (i ? "" : " w--current");
+      a.setAttribute("role", "option"); a.setAttribute("aria-selected", i ? "false" : "true"); a.textContent = o[1];
+      nav.appendChild(a);
+    });
+    w.querySelector(".dropdown-toggle > div").textContent = opts[0][1];
+    w.querySelector(".dropdown-general-calculadora").style.zIndex = z;
+    var d = document.createElement("div"), sp = document.createElement("div");
+    sp.className = "spacer-1-5";
+    d.appendChild(sp); d.appendChild(w);
+    return d;
+  }
+  freqW.querySelector(".dropdown-general-calculadora").style.zIndex = 13;
+  var box = field("box3", "Box 3-belasting", "Kies wat voor vermogen het is. We rekenen elk jaar met de regels van " + B3.jaar + " en gaan ervan uit dat dit je hele vermogen in box 3 is.",
+    [["nee", "Niet meerekenen"], ["beleggen", "Beleggingen (6,38%)"], ["sparen", "Spaargeld (1,27%)"]], 12);
+  var partner = field("partner", "Fiscale partner", "Met een fiscale partner is het vrijgestelde bedrag twee keer zo hoog.", [["nee", "Nee"], ["ja", "Ja"]], 11);
+  partner.style.display = "none";
+  freqW.parentNode.insertBefore(box, freqW.nextSibling);
+  freqW.parentNode.insertBefore(partner, box.nextSibling);
+  var boxS = box.querySelector("select"), partnerS = partner.querySelector("select");
+
+  /* Twee regels onder de bestaande resultaten */
+  var rows = document.querySelectorAll(".all-results_wrapper .resultados_component");
+  var last = rows[rows.length - 1], taxRow, netRow;
+  if (last) {
+    taxRow = last.cloneNode(true); netRow = rows[0].cloneNode(true);
+    [taxRow, netRow].forEach(function (r) {
+      r.querySelectorAll("*").forEach(function (e) {
+        ["capital-final-value", "total-juros-acumulados-value"].forEach(function (a) { if (e.hasAttribute(a)) { e.removeAttribute(a); e.setAttribute("b3-value", ""); } });
+      });
+      r.style.display = "none";
+    });
+    label(taxRow, "Betaalde box 3-belasting"); label(netRow, "Eindsaldo na box 3");
+    last.parentNode.insertBefore(taxRow, last.nextSibling);
+    taxRow.parentNode.insertBefore(netRow, taxRow.nextSibling);
+  }
+  function label(r, t) {
+    var e = r.firstElementChild;
+    while (e.firstElementChild) e = e.firstElementChild;
+    e.textContent = t;
+  }
+
+  function num(type) {
+    return parseFloat(document.querySelector('[data-type="' + type + '"]').value.replace(/\./g, "").replace(",", ".")) || 0;
+  }
+  function eur(v) {
+    return "\u20ac" + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  /* Een jaar groei, met dezelfde methode als calculadora-juros.js */
+  function year(s, m, y, f) {
+    var i, c = 0, q = 1 + y / 4;
+    if (f === "Monthly") { for (i = 0; i < 12; i++) s = s * (1 + y / 12) + m; return s; }
+    if (f === "Quarterly") { for (i = 0; i < 4; i++) s = s * q + m * (Math.pow(q, 2 / 3) + Math.pow(q, 1 / 3) + 1); return s; }
+    for (i = 0; i < 12; i++) c += m * Math.pow(1 + y, i / 12);
+    return s * (1 + y) + c;
+  }
+  /* Belasting over het vermogen op 1 januari, betaald aan het einde van dat jaar */
+  function box3(o) {
+    var s = o.start, tax = 0, i, t, free = B3.vrij * (o.partner ? 2 : 1);
+    for (i = 0; i < o.jaren; i++) {
+      t = B3.tarief * B3[o.soort] * Math.max(0, s - free);
+      s = year(s, o.maand, o.rente, o.freq);
+      t = Math.min(t, s);
+      s -= t; tax += t;
+    }
+    return { belasting: tax, saldo: s };
+  }
+  window.EUPF_BOX3 = box3;
+
+  function sync() {
+    [boxS, partnerS].forEach(function (s) {
+      if (!s.options[s.selectedIndex]) s.selectedIndex = 0;
+      var t = s.options[s.selectedIndex].textContent, d = s.closest('[fs-selectcustom-element="dropdown"]'), seen = {};
+      d.querySelector(".dropdown-toggle > div").textContent = t;
+      Array.prototype.slice.call(d.querySelectorAll("a.dropdown-calculadora")).reverse().forEach(function (a) {
+        var x = a.textContent.trim();
+        if (seen[x]) { a.remove(); return; }
+        seen[x] = 1;
+        a.classList.toggle("w--current", x === t);
+        a.setAttribute("aria-selected", x === t ? "true" : "false");
+      });
+    });
+    partner.style.display = boxS.value === "nee" ? "none" : "";
+  }
+  document.addEventListener("change", function (e) { if (e.target === boxS || e.target === partnerS) sync(); });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".dropdown-calculadora")) setTimeout(sync, 60); });
+  /* Na share-juros-compostos.js, die de velden uit de link invult */
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(sync, 100); setTimeout(sync, 1200); });
+
+  calc.addEventListener("click", function () {
+    var on = boxS.value !== "nee";
+    [taxRow, netRow].forEach(function (r) { if (r) r.style.display = on ? "" : "none"; });
+    if (!on) return;
+    var p = partnerS.value === "ja", free = B3.vrij * (p ? 2 : 1);
+    var res = box3({ start: num("initial-investment"), maand: num("monthly-investment"), jaren: parseInt(document.querySelector('[data-type="period-years"]').value, 10) || 0, rente: num("yield") / 100, freq: freq.value, soort: boxS.value, partner: p });
+    if (taxRow) taxRow.querySelector("[b3-value]").textContent = eur(res.belasting);
+    if (netRow) netRow.querySelector("[b3-value]").textContent = eur(res.saldo);
+    var text = document.querySelector("[resume-text]");
+    if (!text) return;
+    var vrij = eur(free).replace(",00", "");
+    text.insertAdjacentHTML("beforeend", (res.belasting > 0.004
+      ? " In box 3 betaal je in totaal <b>" + eur(res.belasting) + "</b> belasting, waardoor je op <b>" + eur(res.saldo) + "</b> uitkomt."
+      : " Je betaalt geen box 3-belasting, omdat je vermogen op 1 januari nooit boven de vrijstelling van " + vrij + " komt.") +
+      " We gebruiken voor elk jaar de regels van " + B3.jaar + ": 36% over een fictief rendement van " + (boxS.value === "sparen" ? "1,27% (voorlopig)" : "6,38%") + " op het vermogen boven " + vrij +
+      "." + (res.belasting > 0.004 && num("yield") / 100 < B3[boxS.value] ? " Is je werkelijke rendement lager dan het fictieve rendement, dan kun je dat doorgeven en betaal je mogelijk minder." : "") +
+      " Vanaf 2029 gaat box 3 over je werkelijke rendement. Bron: <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-" + B3.jaar + "\" target=\"_blank\" rel=\"noopener\">Belastingdienst</a>.");
+  });
+})();
