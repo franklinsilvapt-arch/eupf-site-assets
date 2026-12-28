@@ -1,6 +1,6 @@
 /* UAE gratuity calculator - brokermatch.ae/gratuity-calculator-uae (EN) and /ar/gratuity-calculator-uae (AR).
    Uses the form (#bm-gq-form) and results card (#bm-gq-results) that are in the Webflow embeds and adds the
-   "unused annual leave" field and its result rows.
+   "unused annual leave" field, its result rows and its question in the glossary.
    Gratuity: Federal Decree-Law 33/2021, article 51 (21 days of basic pay a year up to 5 years, 30 after that,
    capped at 2 years of basic salary). Unused leave: article 29 of the same law and article 19 of Cabinet
    Resolution 1/2022 (paid on the basic salary, whatever the length of service). */
@@ -9,6 +9,7 @@
   var AR = /^ar/i.test(document.documentElement.lang || '') || /^\/ar(\/|$)/.test(location.pathname);
   var T = AR ? {
     leave: 'أيام الإجازة السنوية غير المستخدمة (اختياري)', hint: 'الأيام المستحقة التي لم تستخدمها حتى آخر يوم عمل.',
+    faq: '<h3>هل أحصل على مقابل الإجازة السنوية غير المستخدمة؟</h3><p>نعم. تُدفع لك الإجازة المستحقة التي لم تستخدمها إضافةً إلى المكافأة عند ترك العمل، ويُحسب بدلها على أساس الراتب الأساسي: الراتب الأساسي &divide; 30 &times; عدد الأيام غير المستخدمة. فإذا كان راتبك الأساسي 10,000 درهم ولديك 15 يومًا غير مستخدم، يبلغ البدل 5,000 درهم. ويُستحق هذا البدل حتى إذا قلّت مدة خدمتك عن سنة. وترد القاعدة في <a class="blue-link" href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/types-of-leaves-and-entitlements-in-the-private-sector/annual-leave" target="_blank" rel="noopener">قسم الإجازة السنوية في البوابة الرسمية لحكومة الإمارات</a>. أدخل عدد أيامك في الحاسبة لإضافتها إلى النتيجة.</p>',
     rLeave: 'بدل الإجازة غير المستخدمة', rSum: 'المكافأة وبدل الإجازة معًا',
     fill: 'يرجى إدخال راتبك الأساسي وكلا التاريخين.', order: 'يجب أن يكون آخر يوم عمل بعد تاريخ بدء العمل.',
     short: function (s) { return 'مدة الخدمة هي ' + s + '. لا تُستحق المكافأة إلا بعد سنة واحدة على الأقل من الخدمة المتواصلة.'; },
@@ -17,6 +18,7 @@
     ok: 'تقدير للموظفين بدوام كامل في القطاع الخاص. لا تُحتسب أيام الإجازة غير المدفوعة ضمن مدة الخدمة.'
   } : {
     leave: 'Unused annual leave days (optional)', hint: 'Days of leave you have earned and not taken by your last working day.',
+    faq: '<h3>Do I get paid for unused annual leave?</h3><p>Yes. Leave you have earned and not taken is paid on top of the gratuity when you leave the job, and it is calculated on your basic salary: basic salary &divide; 30 &times; unused days. With a basic salary of AED 10,000 and 15 unused days, that is AED 5,000. It is due even if you worked for less than one year. The rule is in the <a class="blue-link" href="https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/types-of-leaves-and-entitlements-in-the-private-sector/annual-leave" target="_blank" rel="noopener">annual leave section of the UAE government portal</a>. Enter your days in the calculator to add them to the result.</p>',
     rLeave: 'Unused leave pay', rSum: 'Gratuity plus unused leave',
     fill: 'Please fill in your basic salary and both dates.', order: 'The last working day must be after the start date.',
     short: function (s) { return 'Service period is ' + s + '. Gratuity is only due after at least 1 year of continuous service.'; },
@@ -54,8 +56,11 @@
   }
 
   function init() {
-    var btn = q('gq-btn'), unpaid = q('gq-unpaid'), g2 = q('gq-g2');
-    if (!btn || !unpaid || !g2 || q('gq-leave')) return;
+    var form = q('bm-gq-form');
+    if (!form || !q('gq-btn') || !q('gq-unpaid') || !q('gq-g2') || q('gq-leave')) return;
+    /* the results embed still has the first version of this script: a copy of the form drops its listeners */
+    form.parentNode.replaceChild(form.cloneNode(true), form);
+    var btn = q('gq-btn'), unpaid = q('gq-unpaid');
 
     var src = unpaid.closest('.gq-field'), f = src.cloneNode(true), i = f.querySelector('input'), l = f.querySelector('label');
     i.id = 'gq-leave'; i.value = '0'; l.setAttribute('for', 'gq-leave'); l.textContent = T.leave;
@@ -72,6 +77,10 @@
     var today = new Date(), past = new Date(); past.setFullYear(past.getFullYear() - 5);
     q('gq-end').value = iso(today); q('gq-start').value = iso(past);
     q('gq-basic').addEventListener('blur', function () { var v = num(this.value); if (v) this.value = v.toLocaleString('en-US'); });
+
+    /* question on unused leave, before "Who is not covered by this calculation?" */
+    var items = document.querySelectorAll('#bm-gq-faq .f-item');
+    if (items[4]) { var item = document.createElement('div'); item.className = 'f-item'; item.innerHTML = T.faq; items[4].parentNode.insertBefore(item, items[4]); }
 
     var done = false;
     function row(id, on) { q(id).style.display = on ? 'flex' : 'none'; }
