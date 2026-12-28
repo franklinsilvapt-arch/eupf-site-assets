@@ -86,6 +86,15 @@
     return (best && bestLen < 700) ? best : null;
   }
   function num(x) { return plThousands((x || "").replace(/€/g, "").trim()); }
+  /* Podatek Belki (19%, art. 30a / 30b ustawy o PIT), liczony od zysku raz, na końcu okresu. */
+  function toNum(x) { return parseFloat(String(x).replace(/[^\d,]/g, "").replace(",", ".")) || 0; }
+  function zl(v) { return plThousands(v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " " + ZL); }
+  function belka(finalTxt, interestTxt) {
+    var tax = Math.round(toNum(interestTxt) * 19) / 100;
+    if (!(tax > 0)) return "";
+    return " Po odjęciu podatku Belki (19% od zysku, czyli <strong>" + zl(tax) + "</strong>) zostaje <strong>" +
+      zl(toNum(finalTxt) - tax) + "</strong>, jeśli podatek płacisz raz, na końcu okresu. Na lokacie bank pobiera go przy każdej wypłacie odsetek, więc wynik będzie trochę niższy.";
+  }
   function translateSummary() {
     var el = findSummaryEl();
     if (!el) return;
@@ -100,7 +109,7 @@
       "przez <strong>" + yrs + " " + plLata(yrs) + "</strong>, " +
       "osiągniesz kapitał końcowy <strong>" + fin + " " + ZL + "</strong>. " +
       "Kwota ta składa się z <strong>" + inv + " " + ZL + " wpłat</strong> " +
-      "oraz <strong>" + intr + " " + ZL + " narosłych odsetek</strong>.";
+      "oraz <strong>" + intr + " " + ZL + " narosłych odsetek</strong>." + belka(m[5], m[7]);
   }
 
   function translateTable() {
