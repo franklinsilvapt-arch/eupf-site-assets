@@ -175,6 +175,22 @@
     <p class="bmc-silver-note">Value of the pure silver in each grade at the spot price. Bars, coins and jewellery sold in shops cost more: dealers add a premium and jewellers add making charges, plus 5% VAT on anything below 99% purity. One tola is 11.66 grams. US dollar values use the official peg of AED 3.6725.</p>
   </div>
 
+  <div class="bmc-silver-block" id="bmc-silver-w925">
+    <div class="bmc-silver-block-head">
+      <div>
+        <span class="bmc-silver-eyebrow">Sterling silver</span>
+        <h2 class="bmc-silver-h2">925 silver price in the UAE by weight</h2>
+      </div>
+    </div>
+    <div class="bmc-silver-table-wrap">
+      <table class="bmc-silver-table">
+        <thead><tr><th class="is-left">Weight</th><th>AED</th><th class="is-last">USD</th></tr></thead>
+        <tbody id="bmc-silver-w925-tbody"></tbody>
+      </table>
+    </div>
+    <p class="bmc-silver-note">Value of the silver in a 925 piece of each weight at the spot price. A finished ring, chain or bracelet costs more in a shop, because the price includes making charges and 5% VAT.</p>
+  </div>
+
   <div class="bmc-silver-block">
     <div class="bmc-silver-block-head">
       <div>
@@ -289,6 +305,22 @@
       </table>
     </div>
     <p class="bmc-silver-note">قيمة الفضة الخالصة في كل عيار بالسعر الفوري. وتكلّف السبائك والعملات والمجوهرات المبيعة في المحلات أكثر من ذلك: إذ يضيف التجار علاوة ويضيف الصاغة رسوم المصنعية، إضافة إلى ضريبة القيمة المضافة بنسبة 5% على كل ما تقل نقاوته عن 99%. والتولة تساوي 11.66 غرامًا. وتُحتسب القيم بالدولار وفق سعر الربط الرسمي البالغ 3.6725 درهم.</p>
+  </div>
+
+  <div class="bmc-silver-block" id="bmc-silver-w925">
+    <div class="bmc-silver-block-head">
+      <div>
+        <span class="bmc-silver-eyebrow">الفضة الإسترليني</span>
+        <h2 class="bmc-silver-h2">سعر الفضة عيار 925 في الإمارات حسب الوزن</h2>
+      </div>
+    </div>
+    <div class="bmc-silver-table-wrap">
+      <table class="bmc-silver-table">
+        <thead><tr><th class="is-left">الوزن</th><th>درهم</th><th class="is-last">دولار</th></tr></thead>
+        <tbody id="bmc-silver-w925-tbody"></tbody>
+      </table>
+    </div>
+    <p class="bmc-silver-note">قيمة الفضة في قطعة من عيار 925 لكل وزن بالسعر الفوري. ويزيد سعر الخاتم أو السلسلة أو السوار في المحل على ذلك، لأنه يشمل المصنعية وضريبة القيمة المضافة بنسبة 5%.</p>
   </div>
 
   <div class="bmc-silver-block">
@@ -454,6 +486,16 @@
       tb.innerHTML=html;
     }
 
+    var W925=[1,5,10,20,50,100];
+    function renderW925(){
+      var tb=document.getElementById('bmc-silver-w925-tbody'); if(!tb) return;
+      var g=gAed(), f=PURITY['925']/0.999;
+      tb.innerHTML=W925.map(function(w){
+        var v=isNum(g)?g*f*w:null;
+        return '<tr><td class="is-left">'+(AR ? w+(w===1||w===100?' غرام':w>10?' غرامًا':' غرامات') : w+(w===1?' gram':' grams'))+'</td><td>'+fmt(v)+'</td><td class="is-last">'+fmt(v==null?null:v/PEG)+'</td></tr>';
+      }).join('');
+    }
+
     function renderSpot(){
       var g=gAed();
       set('bmc-silver-s-oz', money(spotUsdOz,'USD'));
@@ -465,7 +507,7 @@
         n.innerHTML=L('Spot price of fine silver on the international market, converted at the official peg of AED 3.6725 per US dollar. One troy ounce is 31.10 grams.',
           'السعر الفوري للفضة الخالصة في السوق العالمية، محوّلًا بسعر الربط الرسمي البالغ 3.6725 درهم للدولار الأمريكي. والأونصة تساوي 31.10 غرامًا.');
       }
-      renderHero(); renderPur(); renderSim();
+      renderHero(); renderPur(); renderW925(); renderSim();
     }
 
     var chart=null, range=365;
