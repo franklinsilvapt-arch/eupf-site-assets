@@ -49,7 +49,10 @@
 
   function period(s) {
     var y = s.yy, m = s.mm;
-    if (!AR) return y + (y === 1 ? ' year' : ' years') + (m ? ', ' + m + (m === 1 ? ' month' : ' months') : '');
+    if (!AR) {
+      var ey = y ? y + (y === 1 ? ' year' : ' years') : '', em = m ? m + (m === 1 ? ' month' : ' months') : '';
+      return ey && em ? ey + ', ' + em : ey || em || 'less than 1 month';
+    }
     var a = y === 1 ? 'سنة واحدة' : y === 2 ? 'سنتان' : y >= 3 && y <= 10 ? y + ' سنوات' : y + ' سنة';
     var b = m === 1 ? 'شهر واحد' : m === 2 ? 'شهران' : m >= 3 && m <= 10 ? m + ' أشهر' : m + ' شهرًا';
     return y ? a + (m ? ' و' + b : '') : m ? b : 'أقل من شهر';
@@ -61,6 +64,8 @@
     /* the results embed still has the first version of this script: a copy of the form drops its listeners */
     form.parentNode.replaceChild(form.cloneNode(true), form);
     var btn = q('gq-btn'), unpaid = q('gq-unpaid');
+    /* the unit (AED, days) sits at the bottom of the box since the site's input styles changed */
+    [].forEach.call(document.querySelectorAll('#bm-gq-form .gq-rel .input-text-position'), function (e) { e.style.alignItems = 'center'; });
 
     var src = unpaid.closest('.gq-field'), f = src.cloneNode(true), i = f.querySelector('input'), l = f.querySelector('label');
     i.id = 'gq-leave'; i.value = '0'; l.setAttribute('for', 'gq-leave'); l.textContent = T.leave;
