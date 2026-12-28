@@ -9,7 +9,7 @@ Every series is a month-end value. Sources (all public, no key):
   MSCI World / ACWI net return   MSCI end-of-month levels (USD, NETR)
   Gold                           Yahoo Finance GC=F (COMEX front-month future, USD/oz)
   Bitcoin                        Yahoo Finance BTC-USD
-  EUR/USD, EUR/PLN               ECB euro foreign exchange reference rates (USD and PLN per EUR)
+  EUR/USD, EUR/PLN, EUR/GBP      ECB euro foreign exchange reference rates (USD, PLN and GBP per EUR)
   Inflation (price indexes)      Euro area HICP and Poland HICP (ECB, ICP dataset), US CPI-U (BLS, via FRED CPIAUCNS)
 A series that fails to download keeps its previous values, and the failure is listed
 in "errors" so the page never breaks.
@@ -130,6 +130,7 @@ SERIES = {
     "bitcoin":   ("Bitcoin", "BTC-USD, via Yahoo Finance", lambda: yahoo("BTC-USD")),
     "eurusd":    ("EUR/USD", "ECB euro foreign exchange reference rate (USD per EUR)", ecb_eurusd),
     "eurpln":    ("EUR/PLN", "ECB euro foreign exchange reference rate (PLN per EUR)", lambda: ecb_rate("PLN")),
+    "eurgbp":    ("EUR/GBP", "ECB euro foreign exchange reference rate (GBP per EUR)", lambda: ecb_rate("GBP")),
     "cpi_eur":   ("Euro area HICP", "Eurostat HICP all items, euro area (changing composition), via ECB (HICP.M.U2.N.000000.4D0.INX)", lambda: ecb_hicp("U2")),
     "cpi_pln":   ("Poland HICP", "Eurostat HICP all items, Poland, via ECB (HICP.M.PL.N.000000.4D0.INX)", lambda: ecb_hicp("PL")),
     "cpi_usd":   ("US CPI-U", "BLS CPI-U all items, not seasonally adjusted (FRED CPIAUCNS)", us_cpi),
