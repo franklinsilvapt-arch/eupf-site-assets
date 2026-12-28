@@ -333,6 +333,7 @@
       ? " In box 3 betaal je in totaal <b>" + eur(res.belasting) + "</b> belasting, waardoor je op <b>" + eur(res.saldo) + "</b> uitkomt."
       : " Je betaalt geen box 3-belasting, omdat je vermogen op 1 januari nooit boven de vrijstelling van " + vrij + " komt.") +
       " We gebruiken voor elk jaar de regels van " + B3.jaar + ": 36% over een fictief rendement van " + (boxS.value === "sparen" ? "1,27% (voorlopig)" : "6,38%") + " op het vermogen boven " + vrij +
-      ". Vanaf 2029 gaat box 3 over je werkelijke rendement. Bron: <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-" + B3.jaar + "\" target=\"_blank\" rel=\"noopener\">Belastingdienst</a>.");
+      "." + (res.belasting > 0.004 && num("yield") / 100 < B3[boxS.value] ? " Is je werkelijke rendement lager dan het fictieve rendement, dan kun je dat doorgeven en betaal je mogelijk minder." : "") +
+      " Vanaf 2029 gaat box 3 over je werkelijke rendement. Bron: <a href=\"https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-" + B3.jaar + "\" target=\"_blank\" rel=\"noopener\">Belastingdienst</a>.");
   });
 })();
