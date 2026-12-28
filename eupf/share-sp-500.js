@@ -20,7 +20,25 @@ document.addEventListener("DOMContentLoaded", function () {
   const params = new URLSearchParams(window.location.search);
   let hasParams = false;
 
+  // Radio groups: the currency goes by value and the index by its position in the list, because the
+  // preset returns change every month. They are restored first: choosing one rewrites the yield field.
+  const radioGroups = { "eupf-ccy": "cur", "radio-sp": "idx" };
+  const radiosOf = (name) => Array.from(form.querySelectorAll('input[type="radio"][name="' + name + '"]'));
+  Object.entries(radioGroups).forEach(([name, key]) => {
+    const value = params.get(key);
+    const radios = radiosOf(name);
+    const target = name === "radio-sp" ? radios[Number(value)] : radios.find((r) => r.value === value);
+    if (value === null || !target) return;
+    target.checked = true;
+    radios.forEach((r) => {
+      const icon = r.closest("label") && r.closest("label").querySelector(".w-radio-input");
+      if (icon) icon.classList.toggle("w--redirected-checked", r === target);
+    });
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
   inputs.forEach((input) => {
+    if (input.type === "radio") return;
     const longName = input.getAttribute("data-type") || input.name;
     const shortName = paramMap[longName];
     const paramValue = params.get(shortName) || params.get(longName);
@@ -44,7 +62,14 @@ document.addEventListener("DOMContentLoaded", function () {
   function generateShareableURL() {
     const newParams = new URLSearchParams();
 
+    Object.entries(radioGroups).forEach(([name, key]) => {
+      const radios = radiosOf(name);
+      const i = radios.findIndex((r) => r.checked);
+      if (i > -1) newParams.set(key, name === "radio-sp" ? String(i) : radios[i].value);
+    });
+
     inputs.forEach((input) => {
+      if (input.type === "radio") return;
       const longName = input.getAttribute("data-type") || input.name;
       const shortName = paramMap[longName] || longName;
 
