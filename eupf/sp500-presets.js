@@ -10,8 +10,9 @@
     MSCI World and MSCI ACWI (net return) over the last 20 full years in the data, in USD
     or in EUR (USD values converted with the ECB reference rate at each month-end).
     The data is refreshed monthly by GitHub Actions, so the presets never go stale.
-  - Adds a "Currency" choice: € / $ on the English and Dutch pages, zł / € / $ on the
-    Polish page (złoty by default; PLN values use the ECB EUR/USD and EUR/PLN rates).
+  - Adds a "Currency" choice: € / £ / $ on the English page (pounds selected for visitors
+    on UK time), € / $ on the Dutch page, zł / € / $ on the Polish page (złoty by default).
+    PLN and GBP values use the ECB EUR/USD rate and then EUR/PLN or EUR/GBP.
   - Rewrites the note under "Expected return" with the real period, in the page language.
   - Sets window.__eupfCcy (and, on the Polish page, window.__eupfFmt), which
     calculadora-sp500.js uses to format amounts.
@@ -37,19 +38,24 @@
   }
   // Last month that every series has
   var hasPln = !!(M.eurpln && M.eurpln.values);
-  var end = [M.sp500, M.msciworld, M.msciacwi, M.eurusd].concat(lang === "pl" && hasPln ? [M.eurpln] : []).map(function (s) { return s.end; }).sort()[0];
+  var hasGbp = lang === "en" && !!(M.eurgbp && M.eurgbp.values);
+  var end = [M.sp500, M.msciworld, M.msciacwi, M.eurusd].concat(lang === "pl" && hasPln ? [M.eurpln] : [], hasGbp ? [M.eurgbp] : []).map(function (s) { return s.end; }).sort()[0];
   var start = shift(end, -12 * YEARS);
 
   function annualized(key, ccy) {
     var s = M[key], a = at(s, start), b = at(s, end);
     if (a == null || b == null) return null;
-    if (ccy === "EUR" || ccy === "PLN") {
+    if (ccy !== "USD") {
       a = a / at(M.eurusd, start);
       b = b / at(M.eurusd, end);
     }
     if (ccy === "PLN") {
       a = a * at(M.eurpln, start);
       b = b * at(M.eurpln, end);
+    }
+    if (ccy === "GBP") {
+      a = a * at(M.eurgbp, start);
+      b = b * at(M.eurgbp, end);
     }
     return (Math.pow(b / a, 1 / YEARS) - 1) * 100;
   }
@@ -64,7 +70,7 @@
   var NOTE = {
     en: function (ccy) {
       return "The preset returns are the annualized returns over the 20 years from " + lastDay(start) + " to " + lastDay(end) +
-        ", in " + (ccy === "EUR" ? "euros" : "US dollars") + ", with dividends reinvested (S&P 500 total return, MSCI World and MSCI ACWI net return). " +
+        ", in " + ({ EUR: "euros", GBP: "pounds", USD: "US dollars" }[ccy]) + ", with dividends reinvested (S&P 500 total return, MSCI World and MSCI ACWI net return). " +
         "They are updated every month. Past returns do not guarantee future results and should not be the sole factor when selecting an investment product or strategy.";
     },
     nl: function (ccy) {
@@ -91,8 +97,11 @@
     return v.toFixed(2).replace(".", ",");
   }
 
-  var ccy = lang === "pl" ? (hasPln ? "PLN" : "USD") : "EUR";
-  var SYM = { EUR: "€", USD: "$", PLN: "zł" };
+  function inUk() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/London"; } catch (e) { return false; }
+  }
+  var ccy = lang === "pl" ? (hasPln ? "PLN" : "USD") : hasGbp && inUk() ? "GBP" : "EUR";
+  var SYM = { EUR: "€", USD: "$", PLN: "zł", GBP: "£" };
 
   // Polish number format: 45 315,68 zł / 45 315,68 € / 45 315,68 USD
   function plMoney(v) {
@@ -120,13 +129,13 @@
       var wrap = inp && inp.parentElement;
       if (!wrap) return;
       Array.prototype.forEach.call(wrap.querySelectorAll("div"), function (e) {
-        if (e.children.length === 0 && /^([$€]|zł)$/.test(e.textContent.trim())) e.textContent = window.__eupfCcy;
+        if (e.children.length === 0 && /^([$€£]|zł)$/.test(e.textContent.trim())) e.textContent = window.__eupfCcy;
       });
     });
   }
 
   // Currency choice, built with the same Webflow classes as the return radios
-  var OPTS = lang === "pl" && hasPln ? [["PLN", "zł PLN"], ["EUR", "€ EUR"], ["USD", "$ USD"]] : [["EUR", "€ EUR"], ["USD", "$ USD"]];
+  var OPTS = lang === "pl" && hasPln ? [["PLN", "zł PLN"], ["EUR", "€ EUR"], ["USD", "$ USD"]] : hasGbp ? [["EUR", "€ EUR"], ["GBP", "£ GBP"], ["USD", "$ USD"]] : [["EUR", "€ EUR"], ["USD", "$ USD"]];
   {
     var form = yieldInput && yieldInput.closest("form");
     if (form) {
